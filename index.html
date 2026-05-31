@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MySkillsFuture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #d0021b;
+      --orange: #f5a623;
+      --blue:   #1a3c6e;
+      --navy:   #1f2d4e;
+      --link:   #1557c0;
+      --bg-hero: #e8eef8;
+      --text:   #1a1a1a;
+      --muted:  #555;
+      --border: #d8dde6;
+    }
+
+    body { font-family: 'Lato', sans-serif; color: var(--text); background: #fff; }
+
+    /* ── GOV BANNER ── */
+    .gov-banner {
+      background: #f0f0f0; border-bottom: 1px solid #ddd;
+      padding: 6px 32px; font-size: 13px; color: #333;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .gov-banner a { color: var(--link); text-decoration: underline; font-weight: 600; }
+    .gov-banner a::after { content: ' ⌄'; font-size: 11px; }
+
+    /* ── NAV ── */
+    nav.main-nav {
+      display: flex; align-items: center; padding: 0 32px;
+      height: 64px; border-bottom: 1px solid var(--border); background: #fff; gap: 0;
+    }
+    .logo { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 800; text-decoration: none; margin-right: auto; line-height: 1; cursor: pointer; }
+    .logo .my   { color: var(--orange); font-style: italic; }
+    .logo .skills { color: var(--navy); text-transform: uppercase; letter-spacing: -0.5px; }
+    .logo .future { color: var(--red); font-style: italic; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links li a, .nav-links li button {
+      font-family: 'Lato', sans-serif; font-size: 14.5px; font-weight: 400;
+      color: var(--text); text-decoration: none; background: none; border: none;
+      cursor: pointer; padding: 8px 14px; border-radius: 4px;
+      display: flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .nav-links li a:hover, .nav-links li button:hover { background: #f5f5f5; }
+    .nav-links li.inactive a, .nav-links li.inactive button { color: #bbb; cursor: default; pointer-events: none; }
+    .chevron { font-size: 10px; color: #666; }
+
+    .role-pill {
+      display: flex; align-items: center; gap: 8px;
+      border: 2px solid var(--red); border-radius: 24px;
+      padding: 6px 14px 6px 12px; font-size: 14px; font-weight: 700;
+      color: var(--red); cursor: pointer; background: #fff; margin-left: 12px; white-space: nowrap;
+    }
+    .role-pill .book-icon {
+      width: 18px; height: 18px; background: var(--red); border-radius: 2px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .role-pill .book-icon svg { fill: #fff; }
+    .role-pill:hover { background: #fff5f5; }
+
+    .avatar-btn {
+      width: 40px; height: 40px; border: 2px solid var(--blue); border-radius: 50%;
+      background: #fff; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; margin-left: 10px; flex-shrink: 0;
+    }
+    .avatar-btn svg { color: var(--blue); }
+    .avatar-btn:hover { background: #f0f4ff; }
+
+    /* ── DROPDOWN ── */
+    .nav-links li { position: relative; }
+    .dropdown {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0;
+      background: #fff; border: 1px solid var(--border); border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10); min-width: 200px; z-index: 100; padding: 8px 0;
+    }
+    .nav-links li:hover .dropdown, .nav-links li:focus-within .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 10px 18px; font-size: 14px;
+      color: var(--text) !important; text-decoration: none; white-space: nowrap; background: none !important;
+    }
+    .dropdown a:hover { background: #f5f5f5 !important; color: var(--link) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--bg-hero); padding: 28px 32px 36px;
+      position: relative; overflow: hidden; min-height: 190px;
+    }
+    .hero::before {
+      content: ''; position: absolute; right: 200px; top: 10px;
+      width: 340px; height: 170px;
+      background-image: radial-gradient(circle, #b8c8e8 1.5px, transparent 1.5px);
+      background-size: 18px 18px; opacity: 0.7;
+    }
+    .hero-circle-lg { position: absolute; right: 60px; top: -40px; width: 220px; height: 220px; border: 28px solid rgba(185,200,228,0.45); border-radius: 50%; }
+    .hero-circle-sm { position: absolute; right: 20px; bottom: -10px; width: 90px; height: 90px; border: 14px solid rgba(185,200,228,0.35); border-radius: 50%; }
+    .hero-triangle { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 38px solid rgba(175,195,230,0.5); }
+
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--link); margin-bottom: 20px; position: relative; z-index: 1; }
+    .breadcrumb a { color: var(--link); text-decoration: none; cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { color: #aaa; font-size: 12px; }
+    .breadcrumb .current { color: var(--muted); }
+
+    .hero h1 { font-family: 'Nunito', sans-serif; font-size: 42px; font-weight: 800; color: var(--navy); position: relative; z-index: 1; margin-bottom: 18px; }
+
+    .back-link { font-size: 14px; color: var(--link); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 1; font-weight: 600; cursor: pointer; }
+    .back-link:hover { text-decoration: underline; }
+
+    /* ── TABS ── */
+    .portfolio-tabs { display: flex; align-items: center; gap: 0; background: #fff; border-bottom: 2px solid #e0e6f0; padding: 0 32px; }
+    .portfolio-tabs a {
+      font-family: 'Lato', sans-serif; font-size: 15px; font-weight: 700;
+      color: #555; text-decoration: none; padding: 18px 28px;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+      white-space: nowrap; transition: color 0.15s, border-color 0.15s; cursor: pointer;
+    }
+    .portfolio-tabs a:hover { color: #3d4fc4; }
+    .portfolio-tabs a.active { color: #3d4fc4; border-bottom-color: #3d4fc4; }
+
+    /* ── PROFILE CARD ── */
+    .profile-card { border-radius: 16px; overflow: visible; box-shadow: 0 2px 12px rgba(0,0,0,0.08); background: #fff; position: relative; }
+    .profile-banner { background: linear-gradient(160deg, #d0dcf0 0%, #c4d4ed 60%, #b8cae8 100%); height: 160px; border-radius: 16px 16px 0 0; position: relative; overflow: hidden; }
+    .profile-banner svg.doodles { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .profile-lower { background: #fff; border-radius: 0 0 16px 16px; padding: 60px 32px 28px; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 120px; }
+    .profile-avatar { position: absolute; top: -68px; left: 50%; transform: translateX(-50%); width: 136px; height: 136px; border-radius: 50%; background: #b0b8c8; border: 5px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.10); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+    .profile-avatar svg { width: 100px; height: 106px; fill: #8a9ab5; }
+    .profile-edit { position: absolute; right: 24px; top: 20px; color: #5566cc; cursor: pointer; opacity: 0.8; }
+    .profile-edit:hover { opacity: 1; }
+    .profile-name { font-family: 'Lato', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 2px; min-height: 22px; }
+    .profile-divider { width: 1px; height: 18px; background: #c8cdd8; margin: 6px auto; }
+    .profile-email { font-size: 14px; color: #5566cc; font-weight: 600; }
+
+    /* ── MAIN LAYOUT ── */
+    main { padding: 32px 32px 48px; display: flex; gap: 24px; align-items: flex-start; }
+    .main-left-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+
+    /* ── TASKS CARD ── */
+    .tasks-card { width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); background: #fff; }
+    .tasks-banner { background: linear-gradient(160deg, #d0dcf0 0%, #c4d4ed 60%, #b8cae8 100%); height: 110px; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0; }
+    .tasks-banner svg.doodles2 { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tasks-badge-wrap { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: -52px; margin-bottom: 0; }
+    .tasks-badge { width: 104px; height: 104px; border-radius: 50%; background: #fff; border: 3px dashed #a0b8e0; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(160,184,224,0.25); }
+    .tasks-badge .count { font-family: 'Nunito', sans-serif; font-size: 38px; font-weight: 800; color: #1a1a2e; line-height: 1; }
+    .tasks-badge .label { font-size: 12px; color: #888; font-weight: 400; margin-top: 2px; }
+    .tasks-list { padding: 16px 20px 20px; }
+    .task-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #dde4ee; font-size: 14px; color: #444; font-weight: 600; }
+    .task-item:last-child { border-bottom: none; }
+    .task-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #b8c8e0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .task-check svg { width: 13px; height: 13px; stroke: #b8c8e0; }
+    .task-item.done .task-check { background: #22a55b; border-color: #22a55b; }
+    .task-item.done .task-check svg { stroke: #fff; }
+    .task-item.done { color: #22a55b; }
+
+    /* ── PURPOSE CARDS ── */
+    .purpose-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); overflow: hidden; margin-top: 24px; }
+    .purpose-card-header { display: flex; align-items: flex-start; gap: 16px; padding: 24px 28px 20px; border-bottom: 1px solid #f0f0f4; position: relative; }
+    .purpose-icon { width: 52px; height: 52px; background: #fce8e8; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .purpose-icon svg { width: 28px; height: 28px; }
+    .purpose-header-text h3 { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .purpose-header-text p { font-size: 14px; color: #888; font-weight: 400; }
+    .purpose-edit { position: absolute; right: 24px; top: 24px; color: #5566cc; cursor: pointer; opacity: 0.8; }
+    .purpose-edit:hover { opacity: 1; }
+    .purpose-card-body { padding: 32px 28px; display: flex; align-items: center; justify-content: center; min-height: 100px; }
+    .purpose-quote { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); text-align: center; line-height: 1.4; }
+    .purpose-quote .quote-mark { font-size: 22px; color: var(--navy); font-weight: 800; }
+    .empty-card-body { background: #fafafa; min-height: 90px; }
+    .empty-card-text { font-size: 14px; color: #bbb; font-style: italic; text-align: center; }
+
+    /* ── FAVOURITES CARD ── */
+    /* ── RIGHT COLUMN WRAPPER ── */
+    .right-col { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+
+    .favourites-card {
+      border-radius: 16px; border: 2px dashed #b8c8f0;
+      background: #f0f4ff; padding: 28px 24px 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; overflow: hidden; width: 100%;
+    }
+    .favourites-card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 110px; height: 90px;
+      background-image: radial-gradient(circle, #c0ccee 1.5px, transparent 1.5px);
+      background-size: 14px 14px; opacity: 0.6;
+    }
+    .favourites-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #f9e8ef; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .favourites-card h3 { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 8px; position: relative; z-index: 1; }
+    .favourites-card p { font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 20px; position: relative; z-index: 1; }
+    .favourites-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid #8899cc; border-radius: 24px;
+      padding: 10px 20px; font-size: 14px; font-weight: 700;
+      color: #3d4fc4; background: transparent; cursor: pointer; text-decoration: none;
+      white-space: nowrap; position: relative; z-index: 1; font-family: 'Lato', sans-serif;
+    }
+    .favourites-btn:hover { background: #e8eeff; }
+
+    /* ── ADD INDUSTRY MODAL ── */
+    .add-industry-modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.35); z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .add-industry-modal-overlay.open { display: flex; }
+    .add-industry-modal {
+      background: #fff; border-radius: 16px;
+      width: 480px; max-width: 90vw;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18); overflow: hidden;
+    }
+    .add-industry-modal .modal-header { padding: 22px 24px 18px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; }
+    .add-industry-modal .modal-header h2 { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .add-industry-modal .modal-body { padding: 24px; }
+    .add-industry-modal label { display: block; font-size: 14px; font-weight: 700; color: #333; margin-bottom: 8px; }
+    .industry-select {
+      width: 100%; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 11px 14px; font-size: 15px; font-family: 'Lato', sans-serif;
+      color: #222; outline: none; appearance: none;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235566cc' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+    }
+    .industry-select:focus { border-color: #5566cc; }
+    .add-industry-modal .modal-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #eee; }
+    .btn-cancel {
+      border: 1.5px solid #c0c8e0; border-radius: 24px; padding: 10px 24px;
+      font-size: 14px; font-weight: 700; color: #666; background: #fff;
+      cursor: pointer; font-family: 'Lato', sans-serif;
+    }
+    .btn-cancel:hover { background: #f5f5f5; }
+    .btn-confirm {
+      border: none; border-radius: 24px; padding: 10px 28px;
+      font-size: 14px; font-weight: 700; color: #fff; background: #3d4fc4;
+      cursor: pointer; font-family: 'Lato', sans-serif;
+    }
+    .btn-confirm:hover { background: #2d3da0; }
+
+    /* ── MY ASPIRATIONS PAGE ── */
+    .asp-page-title { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .asp-page-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    .asp-intro {
+      background: #eef4ff; border-left: 4px solid #5566cc;
+      border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 28px;
+      font-size: 14px; color: #333; line-height: 1.7;
+    }
+    .asp-intro-label { font-weight: 700; color: #3d4fc4; margin-bottom: 8px; }
+    .asp-intro ul { margin-left: 18px; }
+    .asp-intro ul li { margin-bottom: 4px; }
+
+    .asp-progress-card {
+      border: 1.5px solid #e0e4f0; border-radius: 12px;
+      overflow: hidden; margin-bottom: 20px;
+    }
+    .asp-progress-title {
+      font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800;
+      color: var(--navy); padding: 14px 20px; border-bottom: 1.5px solid #e0e4f0;
+    }
+    .asp-progress-cols { display: flex; width: 100%; }
+    .asp-progress-col {
+      flex: 1; padding: 14px 20px; border-right: 1.5px solid #e0e4f0;
+    }
+    .asp-progress-col:last-child { border-right: none; }
+    .asp-progress-col--active { background: #f5f7ff; }
+    .asp-progress-label { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+    .asp-progress-col--active .asp-progress-label { color: var(--navy); }
+    .asp-progress-count { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 800; color: var(--navy); }
+    .asp-progress-count--occ { color: #5566cc; }
+    @keyframes countFlash { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    .count-flash { animation: countFlash 0.4s ease; }
+
+    /* ── MY PERSONAL DEVELOPMENT PAGE ── */
+    .pd-intro-card {
+      background: #eef4ff; border-left: 4px solid #5566cc;
+      border-radius: 0 12px 12px 0; padding: 20px 24px; margin-bottom: 24px;
+    }
+    .pd-intro-bold { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.6; margin-bottom: 12px; }
+    .pd-intro-sub { font-size: 14px; color: #444; margin-bottom: 8px; }
+    .pd-intro-list { margin-left: 20px; font-size: 14px; color: #444; line-height: 1.8; }
+
+    .pd-goal-card { background: #fff; border: 1.5px solid #e0e4f0; border-radius: 12px; padding: 28px; margin-bottom: 16px; }
+    .pd-goal-title { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 24px; }
+    .pd-field { margin-bottom: 22px; }
+    .pd-label { display: block; font-size: 14px; color: #333; margin-bottom: 8px; }
+    .pd-input {
+      width: 100%; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 11px 14px; font-size: 14px; font-family: 'Lato', sans-serif;
+      color: #222; outline: none;
+    }
+    .pd-input:focus { border-color: #5566cc; }
+    .pd-textarea {
+      width: 100%; min-height: 110px; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 12px 14px; font-size: 14px; font-family: 'Lato', sans-serif;
+      color: #222; resize: vertical; outline: none; line-height: 1.6;
+    }
+    .pd-textarea:focus { border-color: #5566cc; }
+    .pd-save-btn {
+      background: #3d4fc4; color: #fff; border: none; border-radius: 24px;
+      padding: 12px 28px; font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: 'Lato', sans-serif; transition: background 0.15s;
+    }
+    .pd-save-btn:hover { background: #2d3da0; }
+
+    .pd-saved-goal {
+      border: 1.5px solid #e0e4f0; border-radius: 10px; padding: 16px 18px;
+      margin-top: 16px; position: relative;
+    }
+    .pd-saved-goal-skill { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .pd-saved-goal-detail { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 4px; }
+    .pd-saved-goal-detail span { font-weight: 700; color: #333; }
+    .pd-remove-goal {
+      position: absolute; top: 12px; right: 14px;
+      background: none; border: none; color: #e05050; cursor: pointer;
+      font-size: 13px; font-weight: 600; font-family: 'Lato', sans-serif;
+    }
+    .pd-remove-goal:hover { text-decoration: underline; }
+    .pd-input:disabled, .pd-textarea:disabled {
+      background: #f5f5f8; color: #999; cursor: not-allowed; border-color: #e0e4f0;
+    }
+
+    /* ── EDUCATION PATHWAYS PAGE ── */
+    .ep-intro-text { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.5; margin-bottom: 20px; font-family: 'Nunito', sans-serif; }
+    .ep-section { background: #fff; border: 1.5px solid #e0e4f0; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .ep-section-title { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .ep-section-sub { font-size: 13px; color: #666; margin-bottom: 14px; }
+    .ep-select {
+      width: 100%; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 11px 14px; font-size: 14px; font-family: 'Lato', sans-serif;
+      color: #222; outline: none; appearance: none;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235566cc' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+      margin-bottom: 8px;
+    }
+    .ep-select:focus { border-color: #5566cc; }
+    .ep-helper { font-size: 12px; color: #999; }
+
+    .ep-eligibility { background: #fff; border: 1.5px solid #e0e4f0; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .ep-eligibility-header { margin-bottom: 12px; }
+    .ep-eligibility-label { font-size: 14px; font-weight: 700; color: #333; display: block; margin-bottom: 4px; }
+    .ep-eligibility-intake { font-size: 13px; font-weight: 700; color: #3d4fc4; display: block; margin-bottom: 10px; }
+    .ep-eligibility-body { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 20px; }
+    .ep-eligibility-body p { margin-bottom: 12px; }
+    .ep-eligibility-body p:last-child { margin-bottom: 0; }
+    .ep-notes-textarea {
+      width: 100%; min-height: 140px; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 14px; font-size: 14px; font-family: 'Lato', sans-serif;
+      color: #333; resize: vertical; outline: none; margin-top: 16px;
+    }
+    .ep-notes-textarea:focus { border-color: #5566cc; }
+
+    .ep-tooltip-wrap { position: relative; display: inline-flex; }
+    .ep-tooltip-btn {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #5566cc; color: #fff; border: none;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lato', sans-serif; flex-shrink: 0;
+    }
+    .ep-tooltip-btn:hover { background: #3d4fc4; }
+    .ep-tooltip-box {
+      display: none; position: absolute; bottom: calc(100% + 8px); left: 50%;
+      transform: translateX(-50%); background: #1f2d4e; color: #fff;
+      font-size: 13px; line-height: 1.7; padding: 12px 16px;
+      border-radius: 8px; width: 290px; z-index: 200; text-align: left;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .ep-tooltip-box::after {
+      content: ''; position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%); border: 6px solid transparent;
+      border-top-color: #1f2d4e;
+    }
+    .ep-tooltip-box.open { display: block; }
+
+    .ep-btn-row { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; margin-top: 8px; border-top: 1px solid #e8eaf0; }
+    .ep-save-later-btn {
+      display: flex; align-items: center; gap: 8px;
+      border: 1.5px solid #5566cc; border-radius: 8px; padding: 11px 20px;
+      font-size: 14px; font-weight: 700; color: #5566cc; background: #fff;
+      cursor: pointer; font-family: 'Lato', sans-serif;
+    }
+    .ep-save-later-btn:hover { background: #f0f2ff; }
+    .ep-save-continue-btn {
+      border: none; border-radius: 8px; padding: 12px 28px;
+      font-size: 14px; font-weight: 700; color: #fff; background: #3d4fc4;
+      cursor: pointer; font-family: 'Lato', sans-serif;
+    }
+    .ep-save-continue-btn:hover { background: #2d3da0; }
+    .page-back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--link);
+      background: none; border: none; cursor: pointer;
+      font-family: 'Lato', sans-serif; padding: 0; margin-top: 32px;
+      text-decoration: none;
+    }
+    .page-back-btn:hover { text-decoration: underline; }
+
+    /* ── USEFUL TIPS CARD ── */
+    .useful-tips-card {
+      background: #f0f4ff; border-radius: 16px;
+      padding: 24px 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .useful-tips-title {
+      font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800;
+      color: var(--navy); margin-bottom: 4px; text-align: center;
+    }
+    .useful-tips-card .hints-icon-wrap { align-self: center; }
+    .useful-tip-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: #fff; border-radius: 10px;
+      border-left: 4px solid #4a56cc; padding: 14px 14px 14px 12px;
+    }
+    .useful-tip-icon { flex-shrink: 0; margin-top: 2px; }
+    .useful-tip-heading { font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .useful-tip-body { font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 8px; }
+    .useful-tip-link { font-size: 13px; font-weight: 700; color: #4a56cc; text-decoration: none; display: block; margin-bottom: 6px; }
+    .useful-tip-link:last-child { margin-bottom: 0; }
+    .useful-tip-link:hover { text-decoration: underline; }
+
+    /* ── SYG ASPIRATIONS LIST ── */
+    .syg-industry-row { display: flex; flex-direction: column; gap: 6px; }
+    .syg-industry-name { font-size: 14px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+    .syg-industry-name::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3d4fc4; flex-shrink: 0; }
+    .syg-occ-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 14px; }
+    .syg-occ-tag { background: #eef0ff; border-radius: 20px; padding: 3px 10px; font-size: 12px; color: #3d4fc4; font-weight: 600; }
+    .syg-no-occ { font-size: 12px; color: #bbb; font-style: italic; padding-left: 14px; }
+
+    .asp-add-btn {
+      width: 100%; padding: 14px; background: #3d4fc4; color: #fff;
+      border: none; border-radius: 10px; font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: 'Lato', sans-serif; margin-bottom: 16px;
+      transition: background 0.15s;
+    }
+    .asp-add-btn:hover { background: #2d3da0; }
+
+    .asp-industry-card {
+      border: 1.5px solid #e0e4f0; border-radius: 12px;
+      padding: 24px; margin-bottom: 16px; background: #fff;
+    }
+    .asp-industry-name {
+      font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800;
+      color: var(--navy); margin-bottom: 16px; outline: none;
+      border-bottom: 2px dashed transparent; border-radius: 4px;
+    }
+    .asp-industry-name:focus { border-bottom-color: #5566cc; }
+    .asp-occ-title { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 2px; }
+    .asp-occ-sub { font-size: 12px; color: #999; margin-bottom: 10px; }
+
+    .asp-occ-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .asp-occ-tag {
+      display: flex; align-items: center; gap: 6px;
+      background: #eef0ff; border-radius: 20px; padding: 5px 12px;
+      font-size: 13px; color: #3d4fc4; font-weight: 600;
+    }
+    .asp-occ-tag button { background: none; border: none; cursor: pointer; color: #8899cc; font-size: 14px; line-height: 1; padding: 0; }
+    .asp-occ-tag button:hover { color: var(--red); }
+
+    .asp-occ-input-row { display: flex; gap: 8px; margin-bottom: 20px; }
+    .asp-occ-input {
+      flex: 1; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 10px 14px; font-size: 14px; font-family: 'Lato', sans-serif; outline: none;
+    }
+    .asp-occ-input:focus { border-color: #5566cc; }
+    .asp-occ-add-btn {
+      width: 38px; height: 38px; border-radius: 8px; background: #3d4fc4;
+      color: #fff; border: none; font-size: 20px; cursor: pointer; flex-shrink: 0;
+    }
+    .asp-occ-add-btn:hover { background: #2d3da0; }
+
+    .asp-learnt-section { margin-bottom: 20px; }
+    .asp-learnt-label { display: block; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; }
+    .asp-learnt-textarea {
+      width: 100%; min-height: 90px; border: 1.5px solid #d0d4e8; border-radius: 8px;
+      padding: 12px 14px; font-size: 14px; font-family: 'Lato', sans-serif;
+      color: #333; resize: vertical; outline: none;
+    }
+    .asp-learnt-textarea:focus { border-color: #5566cc; }
+
+    .asp-remove-row { display: flex; justify-content: center; padding-top: 12px; border-top: 1px solid #f0f0f4; }
+    .asp-remove-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: none; border: none; color: #e05050; font-size: 14px;
+      font-weight: 600; cursor: pointer; font-family: 'Lato', sans-serif;
+      padding: 6px 12px; border-radius: 6px;
+    }
+    .asp-remove-btn:hover { background: #fff0f0; }
+
+    /* ── PURPOSE STATEMENT INTRO ── */
+    .ps-intro {
+      background: #f5f7ff; border-left: 4px solid #5566cc;
+      border-radius: 0 10px 10px 0; padding: 18px 22px;
+      margin-bottom: 32px; font-size: 15px; color: #333; line-height: 1.7;
+    }
+    .ps-intro p { margin-bottom: 8px; }
+    .ps-intro p:last-child { margin-bottom: 0; }
+    .ps-intro ul { margin: 4px 0 8px 20px; }
+    .ps-intro ul li { margin-bottom: 2px; }
+
+    /* ── PURPOSE STATEMENT PAGE ── */
+    .ps-section { margin-bottom: 8px; }
+    .ps-heading { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .ps-subheading { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .ps-divider { border: none; border-top: 1px solid #e8eaf0; margin: 32px 0; }
+
+    .ps-options { display: flex; flex-direction: column; gap: 10px; }
+    .ps-option {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; border: 1.5px solid #e0e4f0; border-radius: 12px;
+      padding: 14px 18px; cursor: pointer; position: relative;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ps-option:hover { border-color: #8899cc; background: #f8f9ff; }
+    .ps-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .ps-option input[type="radio"]:checked ~ .ps-radio { border-color: #3d4fc4; background: #3d4fc4; box-shadow: inset 0 0 0 3px #fff; }
+    .ps-option:has(input:checked) { border-color: #3d4fc4; background: #f5f6ff; }
+    .ps-option-icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #3d4fc4; }
+    .ps-option-text { flex: 1; font-size: 15px; color: #222; font-weight: 500; }
+    .ps-radio {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid #c0c8e0;
+      flex-shrink: 0; transition: border-color 0.15s, background 0.15s;
+    }
+
+    .ps-textarea-wrap { position: relative; margin-bottom: 8px; }
+    .ps-textarea {
+      width: 100%; min-height: 150px; border: 1.5px solid #d0d4e8; border-radius: 10px;
+      padding: 16px; font-family: 'Lato', sans-serif; font-size: 15px; color: #222;
+      resize: vertical; outline: none; line-height: 1.6;
+    }
+    .ps-textarea:focus { border-color: #3d4fc4; }
+    .ps-char-count { text-align: right; font-size: 13px; color: #999; margin-bottom: 10px; }
+    .ps-helper { font-size: 13px; color: #888; line-height: 1.6; }
+
+    .ps-save-row { display: flex; justify-content: center; padding: 32px 0 8px; border-top: 1px solid #e8eaf0; margin-top: 32px; }
+    .ps-save-btn {
+      background: #4a56cc; color: #fff; border: none; border-radius: 24px;
+      padding: 14px 40px; font-size: 16px; font-weight: 700; cursor: pointer;
+      font-family: 'Lato', sans-serif; transition: background 0.15s;
+    }
+    .ps-save-btn:hover { background: #3540a8; }
+
+    /* ── HINTS CARD ── */
+    .hints-card {
+      border-radius: 16px; border: 2px dashed #b8c8f0;
+      background: #f0f4ff; padding: 32px 24px 28px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hints-card::before {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 120px; height: 100px;
+      background-image: radial-gradient(circle, #c0ccee 1.5px, transparent 1.5px);
+      background-size: 14px 14px; opacity: 0.6;
+    }
+    .hints-icon-wrap {
+      width: 80px; height: 72px; display: flex; align-items: center; justify-content: center;
+      background: #f9e8ef; border-radius: 50%; margin-bottom: 16px; position: relative; z-index: 1;
+      padding: 12px;
+    }
+    .hints-title { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 10px; position: relative; z-index: 1; }
+    .hints-body { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px; position: relative; z-index: 1; }
+
+    /* ── SAVE MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.35); z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px;
+      width: 560px; max-width: 90vw;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 24px 24px 20px; border-bottom: 1px solid #eee;
+    }
+    .modal-header .check-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #22a55b; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .modal-header .check-icon svg { stroke: #fff; }
+    .modal-header h2 { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 800; color: #1a1a1a; flex: 1; }
+    .modal-close { background: none; border: none; cursor: pointer; color: #5566cc; font-size: 20px; padding: 4px; }
+    .modal-close:hover { color: #3344aa; }
+    .modal-body { padding: 28px 24px; border-bottom: 1px solid #eee; }
+    .modal-body p { font-size: 15px; color: #333; line-height: 1.6; }
+    .modal-footer { display: flex; justify-content: flex-end; padding: 16px 24px; }
+    .modal-close-btn {
+      border: 2px solid #5566cc; border-radius: 24px;
+      padding: 10px 32px; font-size: 15px; font-weight: 700;
+      color: #5566cc; background: transparent; cursor: pointer;
+      font-family: 'Lato', sans-serif;
+    }
+    .modal-close-btn:hover { background: #f0f2ff; }
+
+    /* ── PAGE VISIBILITY ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── FOOTER ── */
+    footer { background: #1e2535; color: #c8cdd8; font-family: 'Lato', sans-serif; font-size: 14px; }
+    .footer-top { padding: 48px 40px 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-agency { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 36px; }
+    .footer-cols { display: grid; grid-template-columns: 220px 1fr 1fr 1fr 1fr; gap: 0 24px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 14px; }
+    .footer-col ul li a { color: #c8cdd8; text-decoration: none; font-size: 14px; line-height: 1.4; display: inline-block; }
+    .footer-col ul li a:hover { color: #fff; text-decoration: underline; }
+    .footer-assoc { padding: 32px 40px; display: flex; align-items: center; gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+    .assoc-label { font-weight: 700; color: #fff; white-space: nowrap; font-size: 14px; }
+    .assoc-logos { display: flex; align-items: center; gap: 20px; }
+    .moe-logo { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .moe-crest { width: 42px; height: 50px; background: rgba(255,255,255,0.15); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .moe-text { font-size: 9px; color: #aaa; text-align: center; line-height: 1.2; }
+    .sf-sg-logo { font-family: 'Lato', sans-serif; font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+    .sf-sg-logo em { font-style: italic; font-weight: 400; }
+    .assoc-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.25); margin: 0 8px; }
+    .initiative-label { font-weight: 700; color: #fff; white-space: nowrap; font-size: 14px; }
+    .sf-initiative-logo { display: flex; align-items: center; gap: 8px; font-family: 'Lato', sans-serif; font-size: 16px; color: #fff; font-weight: 700; }
+    .sf-initiative-logo .sf-icon { width: 28px; height: 28px; background: rgba(255,255,255,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .sf-initiative-logo em { font-style: italic; font-weight: 400; }
+    .footer-bottom { padding: 20px 40px 28px; }
+    .footer-bottom-top { display: flex; justify-content: flex-end; gap: 24px; margin-bottom: 16px; }
+    .footer-bottom-top a { color: #c8cdd8; text-decoration: none; font-size: 14px; }
+    .footer-bottom-top a:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom-mid { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+    .footer-legal-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .footer-legal-links a { color: #c8cdd8; text-decoration: none; font-size: 14px; }
+    .footer-legal-links a:hover { color: #fff; text-decoration: underline; }
+    .ext-icon { font-size: 11px; vertical-align: super; margin-left: 2px; opacity: 0.7; }
+    .footer-copy { text-align: right; font-size: 14px; color: #c8cdd8; line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+  <!-- GOV BANNER -->
+  <div class="gov-banner">
+    <svg width="22" height="22" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#d0021b"/>
+      <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-size="20" font-family="serif">🦁</text>
+    </svg>
+    A Singapore Government Agency Website
+    <a href="#">How to identify</a>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <a class="logo" onclick="navigate('set-your-goals')">
+      <span class="my">My</span><span class="skills">SKILLS</span><span class="future">future</span>
+    </a>
+    <ul class="nav-links">
+      <li class="inactive"><a href="#">Discover yourself</a></li>
+      <li class="inactive"><button type="button">Explore opportunities <span class="chevron">▾</span></button></li>
+      <li>
+        <button type="button">Plan your journey <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a onclick="navigate('set-your-goals')">Set your goals</a>
+          <a onclick="navigate('my-portfolio')">Build your portfolio</a>
+        </div>
+      </li>
+      <li class="inactive"><button type="button">Resources <span class="chevron">▾</span></button></li>
+    </ul>
+    <button class="role-pill" type="button">
+      <span class="book-icon"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="0" width="10" height="12" rx="1"/><rect x="1" y="0" width="10" height="12" rx="1" fill="white" opacity="0.3"/></svg></span>
+      Secondary student <span class="chevron" style="color:var(--red)">▾</span>
+    </button>
+    <button class="avatar-btn" type="button" aria-label="Account">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: SET YOUR GOALS
+  ════════════════════════════════════════════ -->
+  <div id="page-set-your-goals" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <span class="current">Set your goals</span>
+      </nav>
+      <h1>Set your goals</h1>
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <a class="back-link" onclick="navigate('set-your-goals')">← Back to home</a>
+        <button onclick="window.print()" title="Print this page" style="display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d0d4e8;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;font-family:'Lato',sans-serif;position:relative;z-index:1;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+
+    <div class="portfolio-tabs" id="syg-tabs">
+      <a class="active" onclick="scrollToCard('card-purpose')">My purpose statement</a>
+      <a onclick="scrollToCard('card-aspirations')">My aspirations</a>
+      <a onclick="scrollToCard('card-education')">My education pathways</a>
+      <a onclick="scrollToCard('card-personal')">My personal development</a>
+      <a onclick="scrollToCard('card-nextsteps')">My next steps</a>
+    </div>
+
+    <main>
+      <div class="main-left-col">
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="profile-banner">
+            <svg class="doodles" viewBox="0 0 1200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#9ab0d4" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+                <line x1="60" y1="10" x2="56" y2="28"/><line x1="72" y1="18" x2="68" y2="36"/>
+                <line x1="160" y1="5" x2="156" y2="23"/><line x1="172" y1="14" x2="168" y2="32"/>
+                <line x1="320" y1="8" x2="316" y2="26"/><line x1="332" y1="16" x2="328" y2="34"/>
+                <line x1="760" y1="5" x2="756" y2="23"/><line x1="772" y1="13" x2="768" y2="31"/>
+                <line x1="900" y1="8" x2="896" y2="26"/><line x1="912" y1="15" x2="908" y2="33"/>
+                <line x1="1050" y1="10" x2="1046" y2="28"/><line x1="1062" y1="18" x2="1058" y2="36"/>
+                <line x1="1150" y1="6" x2="1146" y2="24"/><line x1="1162" y1="14" x2="1158" y2="32"/>
+                <line x1="1100" y1="50" x2="1100" y2="72"/><line x1="1115" y1="40" x2="1115" y2="62"/>
+                <line x1="1130" y1="55" x2="1130" y2="77"/><line x1="850" y1="40" x2="850" y2="62"/>
+                <line x1="865" y1="55" x2="865" y2="77"/><line x1="200" y1="60" x2="200" y2="82"/><line x1="215" y1="45" x2="215" y2="67"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+                <path d="M30,55 Q80,30 140,65"/><polyline points="128,55 140,65 130,76"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+                <path d="M700,18 Q740,38 720,70"/><polyline points="710,60 720,70 730,60"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" stroke-linecap="round" opacity="0.7" transform="translate(260,90)">
+                <line x1="0" y1="-14" x2="0" y2="14"/><line x1="-14" y1="0" x2="14" y2="0"/>
+                <line x1="-10" y1="-10" x2="10" y2="10"/><line x1="10" y1="-10" x2="-10" y2="10"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="translate(420,55)">
+                <line x1="0" y1="-11" x2="0" y2="11"/><line x1="-11" y1="0" x2="11" y2="0"/>
+                <line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/>
+              </g>
+              <g stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" transform="translate(1070,30)">
+                <polygon points="0,-22 5,-8 20,-8 9,1 13,16 0,7 -13,16 -9,1 -20,-8 -5,-8"/>
+              </g>
+              <g stroke="#9ab8e0" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="translate(1160,75)">
+                <line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/>
+                <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65" transform="translate(80,105)">
+                <path d="M0,20 Q0,4 14,4 Q16,-6 30,-2 Q38,-10 50,0 Q62,-2 62,10 Q70,10 70,20 Z"/>
+              </g>
+              <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65" transform="translate(980,85)">
+                <path d="M0,22 Q0,6 16,6 Q18,-6 34,0 Q44,-12 58,0 Q72,-2 72,12 Q82,12 82,22 Z"/>
+              </g>
+              <g transform="translate(542,30)" opacity="0.95">
+                <path d="M0,5 C0,1 -6,-4 -10,0 C-14,4 -10,10 0,16 C10,10 14,4 10,0 C6,-4 0,1 0,5 Z" fill="#e8192c" stroke="none"/>
+              </g>
+              <g stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+                <line x1="548" y1="55" x2="538" y2="78"/><line x1="558" y1="50" x2="553" y2="76"/><line x1="568" y1="48" x2="570" y2="74"/>
+              </g>
+              <g stroke="#e8192c" stroke-width="3" stroke-linecap="round" opacity="0.9">
+                <line x1="560" y1="62" x2="553" y2="82"/><line x1="572" y1="58" x2="572" y2="80"/>
+              </g>
+              <circle cx="537" cy="72" r="3" fill="#1a1a2e" opacity="0.7"/>
+              <g stroke="#333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" transform="translate(760,110) scale(0.9)">
+                <ellipse cx="20" cy="10" rx="18" ry="10" stroke="#555"/>
+                <path d="M36,6 Q46,2 42,10"/><circle cx="32" cy="5" r="1.5" fill="#333" stroke="none"/>
+                <line x1="16" y1="20" x2="12" y2="32"/><line x1="24" y1="20" x2="22" y2="32"/><path d="M6,12 Q0,8 4,5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="profile-lower">
+            <div class="profile-avatar">
+              <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="32" r="22" fill="#a0aab8"/>
+                <path d="M10,110 Q10,68 50,68 Q90,68 90,110 Z" fill="#a0aab8"/>
+              </svg>
+            </div>
+            <div class="profile-edit" title="Edit profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </div>
+            <div class="profile-name"></div>
+            <div class="profile-divider"></div>
+            <div class="profile-email">@</div>
+          </div>
+        </div>
+
+        <!-- Purpose Statement Card -->
+        <div class="purpose-card" id="card-purpose">
+          <div class="purpose-card-header">
+            <div class="purpose-icon">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="22" height="18" rx="4" fill="#f5c6c6" stroke="#e08080" stroke-width="1.5"/>
+                <path d="M8 8h12M8 12h8" stroke="#c0505a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 20l-4 5 5-2 2-3z" fill="#f5c6c6" stroke="#e08080" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="purpose-header-text">
+              <h3><a onclick="navigate('my-purpose-statement')" style="color:inherit;text-decoration:none;cursor:pointer;">My purpose statement</a></h3>
+              <p>If I could make a positive contribution to society, what would it be?</p>
+            </div>
+            <a onclick="navigate('my-purpose-statement')" class="purpose-edit" title="Edit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="purpose-card-body empty-card-body" id="syg-purpose-body">
+            <p class="empty-card-text">Click the pencil icon to add your purpose statement.</p>
+          </div>
+        </div>
+
+        <!-- Aspirations Card -->
+        <div class="purpose-card" id="card-aspirations">
+          <div class="purpose-card-header">
+            <div class="purpose-icon" style="background:#e8f0fe;">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="11" stroke="#5566cc" stroke-width="1.5" fill="#c7d4f7"/>
+                <path d="M14 8 L14 14 L18 17" stroke="#5566cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="purpose-header-text"><h3>My aspirations</h3><p>What do I hope to achieve in the future?</p></div>
+            <a onclick="navigate('my-aspirations')" class="purpose-edit" title="Edit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="purpose-card-body empty-card-body" id="syg-asp-card-body">
+            <p class="empty-card-text">Click the pencil icon to add your aspirations.</p>
+            <div class="asp-progress-card" id="syg-asp-progress" style="display:none; margin:0; border:none; border-radius:0;">
+              <div class="asp-progress-cols" style="align-items:flex-start;">
+                <div class="asp-progress-col asp-progress-col--active">
+                  <div class="asp-progress-label">Industries</div>
+                  <div class="asp-progress-count" id="syg-industry-count">0</div>
+                  <div id="syg-industry-list" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
+                <div class="asp-progress-col">
+                  <div class="asp-progress-label">Occupations</div>
+                  <div class="asp-progress-count asp-progress-count--occ" id="syg-occ-count">0</div>
+                  <div id="syg-occ-list" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Pathways Card -->
+        <div class="purpose-card" id="card-education">
+          <div class="purpose-card-header">
+            <div class="purpose-icon" style="background:#e6f7ee;">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 4 L26 10 L14 16 L2 10 Z" fill="#a8dfc0" stroke="#3a9c6b" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6 13 L6 20 Q14 24 22 20 L22 13" stroke="#3a9c6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <line x1="26" y1="10" x2="26" y2="19" stroke="#3a9c6b" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="purpose-header-text"><h3>My education pathways</h3><p>What educational paths am I considering?</p></div>
+            <a onclick="navigate('my-education-pathways')" class="purpose-edit" title="Edit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="purpose-card-body empty-card-body" id="syg-education-body"><p class="empty-card-text">Click the pencil icon to add your education pathways.</p></div>
+        </div>
+
+        <!-- Personal Development Card -->
+        <div class="purpose-card" id="card-personal">
+          <div class="purpose-card-header">
+            <div class="purpose-icon" style="background:#fff4e0;">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="10" r="6" fill="#fdd89a" stroke="#e8a020" stroke-width="1.5"/>
+                <path d="M5 24 Q5 18 14 18 Q23 18 23 24" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <path d="M19 6 L21 4 M23 10 L26 10 M21 14 L23 16" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="purpose-header-text"><h3>My personal development</h3><p>What skills and qualities do I want to develop?</p></div>
+            <a onclick="navigate('my-personal-development')" class="purpose-edit" title="Edit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="purpose-card-body empty-card-body" id="syg-pd-body"><p class="empty-card-text">Click the pencil icon to add your personal development goals.</p></div>
+        </div>
+
+        <!-- Next Steps Card -->
+        <div class="purpose-card" id="card-nextsteps">
+          <div class="purpose-card-header">
+            <div class="purpose-icon" style="background:#f0e8ff;">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 14 L19 14 M14 8 L20 14 L14 20" stroke="#8855cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="14" r="4" fill="#c9a8f0" stroke="#8855cc" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="purpose-header-text"><h3>My next steps</h3><p>What actions will I take to move forward?</p></div>
+            <a onclick="navigate('my-next-steps')" class="purpose-edit" title="Edit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="purpose-card-body empty-card-body" id="syg-ns-body"><p class="empty-card-text">Click the pencil icon to add your next steps.</p></div>
+        </div>
+      </div><!-- end .main-left-col -->
+
+      <!-- Right Column -->
+      <div class="right-col">
+      <!-- Tasks Card -->
+      <div class="tasks-card">
+        <div class="tasks-banner">
+          <svg class="doodles2" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="#9ab0d4" stroke-width="2" stroke-linecap="round" opacity="0.65">
+              <line x1="20" y1="8" x2="17" y2="22"/><line x1="30" y1="14" x2="27" y2="28"/>
+              <line x1="220" y1="6" x2="217" y2="20"/><line x1="232" y1="12" x2="229" y2="26"/>
+              <line x1="245" y1="30" x2="245" y2="48"/><line x1="255" y1="20" x2="255" y2="38"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+              <path d="M120,12 Q150,28 138,58"/><polyline points="128,50 138,58 148,50"/>
+            </g>
+            <g transform="translate(190,22)" opacity="0.55">
+              <path d="M0,4 C0,1 -5,-3 -8,0 C-11,3 -8,8 0,13 C8,8 11,3 8,0 C5,-3 0,1 0,4 Z" fill="none" stroke="#8fa8d0" stroke-width="1.5"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" stroke-linecap="round" opacity="0.65" transform="translate(50,65)">
+              <line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/>
+              <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" stroke-linecap="round" opacity="0.5" transform="translate(18,42)">
+              <line x1="0" y1="-8" x2="0" y2="8"/><line x1="-8" y1="0" x2="8" y2="0"/>
+              <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="6" y1="-6" x2="-6" y2="6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tasks-badge-wrap">
+          <div class="tasks-badge"><span class="count" id="tasks-done-count">0</span><span class="label">Tasks done</span></div>
+        </div>
+        <div class="tasks-list">
+          <div class="task-item" id="task-purpose"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My purpose statement</div>
+          <div class="task-item" id="task-aspirations"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My aspirations</div>
+          <div class="task-item" id="task-education"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My education pathways</div>
+          <div class="task-item" id="task-personal"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My personal development</div>
+          <div class="task-item" id="task-nextsteps"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My next steps</div>
+        </div>
+      </div>
+
+      <!-- Favourites Card -->
+      <div class="favourites-card">
+        <div class="favourites-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16,27 C16,27 4,19 4,11 C4,7.13 7.13,4 11,4 C13.08,4 14.94,4.93 16,6.36 C17.06,4.93 18.92,4 21,4 C24.87,4 28,7.13 28,11 C28,19 16,27 16,27 Z" stroke="#c87090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h3>My favourites</h3>
+        <p>Find all your saved items quickly and easily</p>
+        <a href="#" class="favourites-btn">See all favourites →</a>
+      </div>
+      </div><!-- end .right-col -->
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY PURPOSE STATEMENT
+  ════════════════════════════════════════════ -->
+  <div id="page-my-purpose-statement" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <a onclick="navigate('set-your-goals')">Set your goals</a>
+        <span class="sep">›</span>
+        <span class="current">My purpose statement</span>
+      </nav>
+      <h1>My purpose statement</h1>
+      <a class="back-link" onclick="navigate('set-your-goals')">← Back to Set your goals</a>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a class="active" onclick="navigate('my-purpose-statement')">My purpose statement</a>
+      <a onclick="navigate('my-aspirations')">My aspirations</a>
+      <a onclick="navigate('my-education-pathways')">My education pathways</a>
+      <a onclick="navigate('my-personal-development')">My personal development</a>
+      <a onclick="navigate('my-next-steps')">My next steps</a>
+    </div>
+    <main style="padding: 40px 32px; gap: 32px;">
+      <!-- Left: form content -->
+      <div style="flex:1 1 0; min-width:0;">
+
+        <!-- Instructional text -->
+        <div class="ps-intro">
+          <p>A purpose statement is a reflection of:</p>
+          <ul>
+            <li>what you care deeply about,</li>
+            <li>the strengths and interests you want to grow, and</li>
+            <li>how you hope to contribute positively to others and the world around you.</li>
+          </ul>
+          <p>A purpose statement is not about having your whole future figured out.</p>
+        </div>
+
+        <!-- Section 1: Which statement -->
+        <div class="ps-section">
+          <h2 class="ps-heading">Which statement resonates with you the most?</h2>
+          <p class="ps-subheading">If I could make a positive contribution to society, it would be...</p>
+          <div class="ps-options" id="ps-options">
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="ps-option-text">Uplift society and enable social mobility</span>
+              <input type="radio" name="purpose" value="uplift">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L8 8H4l4 4-2 6 6-3 6 3-2-6 4-4h-4z"/></svg>
+              </span>
+              <span class="ps-option-text">Strengthen sustainable food production and security</span>
+              <input type="radio" name="purpose" value="food">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 10h18"/><path d="M8 2v4M16 2v4"/><path d="M12 14v3M10.5 15.5h3"/></svg>
+              </span>
+              <span class="ps-option-text">Provide quality and accessible healthcare</span>
+              <input type="radio" name="purpose" value="healthcare">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="M12 12H2"/><path d="M17 21l5-5-5-5"/><path d="M22 16h-8"/></svg>
+              </span>
+              <span class="ps-option-text">Promote lifelong learning and inclusive education</span>
+              <input type="radio" name="purpose" value="education">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M2 12c0-2 .7-3.9 1.8-5.4"/><path d="M7 16s1 2 5 2 5-2 5-2"/><path d="M8 9h.01M16 9h.01"/></svg>
+              </span>
+              <span class="ps-option-text">Ensure sustainable management of water and sanitation</span>
+              <input type="radio" name="purpose" value="water">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              </span>
+              <span class="ps-option-text">Ensure access to cleaner energy sources and address climate change challenges</span>
+              <input type="radio" name="purpose" value="energy" checked>
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </span>
+              <span class="ps-option-text">Leverage technology to foster an innovative economy</span>
+              <input type="radio" name="purpose" value="tech">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="6" r="3"/><path d="M14 20H8a2 2 0 0 1-2-2v-1a4 4 0 0 1 4-4h0"/><circle cx="18" cy="18" r="3"/><path d="M18 15v3l2 1"/></svg>
+              </span>
+              <span class="ps-option-text">Promote inclusivity and support for individuals with disabilities</span>
+              <input type="radio" name="purpose" value="inclusivity">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
+              </span>
+              <span class="ps-option-text">Uphold fairness and justice for all</span>
+              <input type="radio" name="purpose" value="justice">
+              <span class="ps-radio"></span>
+            </label>
+            <label class="ps-option">
+              <span class="ps-option-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/><path d="M9.5 9.5 Q12 7 14.5 9.5"/></svg>
+              </span>
+              <span class="ps-option-text">None of these statement resonates with me</span>
+              <input type="radio" name="purpose" value="none">
+              <span class="ps-radio"></span>
+            </label>
+          </div>
+        </div>
+
+        <hr class="ps-divider">
+
+        <!-- Section 2: Purpose statement textarea -->
+        <div class="ps-section" style="margin-top: 32px;">
+          <h2 class="ps-heading">What is your purpose statement?</h2>
+          <p class="ps-subheading">You may use the following format to craft your purpose statement:<br><em>I care about __________. I am good at/interested in __________. I want to use this to help/contribute to __________.</em></p>
+          <div class="ps-textarea-wrap">
+            <textarea class="ps-textarea" id="ps-textarea" maxlength="1000">I want to ensure access to cleaner energy sources and address climate change challenges.</textarea>
+            <div class="ps-char-count"><span id="ps-char-count">87</span>/1000</div>
+          </div>
+          <p class="ps-helper">Plan your next steps in my purpose development journey <a onclick="navigate('my-next-steps')" style="color:var(--link);text-decoration:underline;cursor:pointer;">here</a></p>
+        </div>
+
+        <div class="ps-save-row">
+          <button class="ps-save-btn" onclick="savePurposeStatement()">Save changes</button>
+        </div>
+        <button class="page-back-btn" onclick="navigate('set-your-goals')" style="margin-top:16px;">← Back to Set your goals</button>
+      </div>
+
+      <!-- Right: Hints card -->
+      <div class="right-col" style="width:280px;">
+        <div class="hints-card">
+          <div class="hints-icon-wrap">
+            <svg width="56" height="50" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Back bubble -->
+              <rect x="18" y="10" width="38" height="30" rx="8" fill="#1f2d4e" opacity="0.85"/>
+              <text x="37" y="31" text-anchor="middle" font-size="16" fill="white" font-family="serif" font-weight="bold">?</text>
+              <!-- Front bubble -->
+              <rect x="4" y="4" width="38" height="30" rx="8" fill="white" stroke="#1f2d4e" stroke-width="2"/>
+              <text x="23" y="25" text-anchor="middle" font-size="16" fill="#1f2d4e" font-family="serif" font-weight="bold">?</text>
+              <!-- Tail front -->
+              <path d="M12 34 L8 44 L20 37" fill="white" stroke="#1f2d4e" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="hints-title">Hints and tips</h3>
+          <p class="hints-body">Discover what a vision statement is and learn how to define yours</p>
+          <a href="#" class="favourites-btn">See guide →</a>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY ASPIRATIONS
+  ════════════════════════════════════════════ -->
+  <div id="page-my-aspirations" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <a onclick="navigate('set-your-goals')">Set your goals</a>
+        <span class="sep">›</span>
+        <span class="current">My aspirations</span>
+      </nav>
+      <h1>My aspirations</h1>
+      <a class="back-link" onclick="navigate('set-your-goals')">← Back to Set your goals</a>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a onclick="navigate('my-purpose-statement')">My purpose statement</a>
+      <a class="active" onclick="navigate('my-aspirations')">My aspirations</a>
+      <a onclick="navigate('my-education-pathways')">My education pathways</a>
+      <a onclick="navigate('my-personal-development')">My personal development</a>
+      <a onclick="navigate('my-next-steps')">My next steps</a>
+    </div>
+    <main style="padding: 40px 32px; gap: 32px;">
+      <!-- Left: main content -->
+      <div style="flex:1 1 0; min-width:0;">
+
+        <!-- Page intro -->
+        <h2 class="asp-page-title">My Aspirations</h2>
+        <p class="asp-page-sub">Explore industries and occupations that align with your purpose</p>
+
+        <div class="asp-intro">
+          <p class="asp-intro-label">To get started, think about:</p>
+          <ul>
+            <li>If you could have any job in the world or become an expert in any area, what would you choose and why?</li>
+            <li>What three things do you value most at work?</li>
+          </ul>
+        </div>
+
+        <!-- Progress card -->
+        <div class="asp-progress-card">
+          <h3 class="asp-progress-title">My Exploration Progress</h3>
+          <div class="asp-progress-cols">
+            <div class="asp-progress-col asp-progress-col--active">
+              <div class="asp-progress-label">Industries</div>
+              <div class="asp-progress-count" id="asp-industry-count">1</div>
+            </div>
+            <div class="asp-progress-col">
+              <div class="asp-progress-label">Occupations</div>
+              <div class="asp-progress-count asp-progress-count--occ" id="asp-occ-count">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Industry cards container -->
+        <div id="asp-industries"></div>
+
+        <!-- Add Industry (bottom) -->
+        <button class="asp-add-btn" style="margin-top:0;" onclick="addIndustry()">+ &nbsp;Add Industry</button>
+        <button class="page-back-btn" onclick="navigate('set-your-goals')" style="margin-top:16px;">← Back to Set your goals</button>
+      </div>
+
+      <!-- Right: Hints -->
+      <div class="right-col" style="width:280px;">
+        <div class="hints-card">
+          <div class="hints-icon-wrap">
+            <svg width="56" height="50" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="10" width="38" height="30" rx="8" fill="#1f2d4e" opacity="0.85"/>
+              <text x="37" y="31" text-anchor="middle" font-size="16" fill="white" font-family="serif" font-weight="bold">?</text>
+              <rect x="4" y="4" width="38" height="30" rx="8" fill="white" stroke="#1f2d4e" stroke-width="2"/>
+              <text x="23" y="25" text-anchor="middle" font-size="16" fill="#1f2d4e" font-family="serif" font-weight="bold">?</text>
+              <path d="M12 34 L8 44 L20 37" fill="white" stroke="#1f2d4e" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="hints-title">Hints and Tips</h3>
+          <p class="hints-body">Take the career interests quiz to help you discover more about yourself and identify career possibilities.</p>
+          <a href="#" class="favourites-btn">Discover Yourself →</a>
+          <div style="margin-top:16px; width:100%; text-align:left; border-top:1px solid #d8e0f0; padding-top:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px;">Relevant Links</div>
+            <a href="#" class="useful-tip-link">Explore Industries →</a>
+            <a href="#" class="useful-tip-link">Explore Occupations →</a>
+            <a href="#" class="useful-tip-link">Knowledge Hub →</a>
+            <a href="#" class="useful-tip-link">My Favourites →</a>
+          </div>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY EDUCATION PATHWAYS
+  ════════════════════════════════════════════ -->
+  <div id="page-my-education-pathways" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <a onclick="navigate('set-your-goals')">Set your goals</a>
+        <span class="sep">›</span>
+        <span class="current">My education pathways</span>
+      </nav>
+      <h1>My education pathways</h1>
+      <a class="back-link" onclick="navigate('set-your-goals')">← Back to Set your goals</a>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a onclick="navigate('my-purpose-statement')">My purpose statement</a>
+      <a onclick="navigate('my-aspirations')">My aspirations</a>
+      <a class="active" onclick="navigate('my-education-pathways')">My education pathways</a>
+      <a onclick="navigate('my-personal-development')">My personal development</a>
+      <a onclick="navigate('my-next-steps')">My next steps</a>
+    </div>
+    <main style="padding: 40px 32px; gap: 32px;">
+      <!-- Left: main content -->
+      <div style="flex:1 1 0; min-width:0;">
+
+        <!-- Intro -->
+        <p class="ep-intro-text">Explore the education options and pathways that can help you build the knowledge and skills for your future.</p>
+
+        <div class="asp-intro" style="margin-bottom:28px;">
+          <p class="asp-intro-label">To get started, think about:</p>
+          <ul>
+            <li>Which learning style helps you understand and perform best?</li>
+            <li>What subjects have you done well in or enjoyed the most?</li>
+            <li>What are you curious about or enjoy doing in your free time?</li>
+            <li>Which industries or careers from your exploration inspire you the most?</li>
+          </ul>
+        </div>
+
+        <!-- Preferred pathway section -->
+        <div class="ep-section">
+          <h3 class="ep-section-title">Preferred Post Secondary Institution</h3>
+          <p class="ep-section-sub">Select the post secondary institution pathway you are most interested in pursuing.</p>
+          <select class="ep-select" id="ep-preferred" onchange="updateEligibility()">
+            <option value="" disabled selected>Choose 1 preferred pathway</option>
+            <optgroup label="A-Levels">
+              <option value="jc">Junior College</option>
+              <option value="mi">Millennia Institute</option>
+            </optgroup>
+            <optgroup label="Diploma">
+              <option value="poly-diploma">Polytechnic Diploma</option>
+              <option value="poly-foundation">Polytechnic Foundation Programme</option>
+            </optgroup>
+            <optgroup label="Higher NITEC">
+              <option value="nitec-2yr">Higher Nitec Course (2-year pathway)</option>
+              <option value="nitec-3yr">Higher Nitec Course (3-year pathway)</option>
+            </optgroup>
+          </select>
+          <p class="ep-helper">Choose one option to explore in detail.</p>
+        </div>
+
+        <!-- Eligibility criteria (shown when pathway selected) -->
+        <div class="ep-eligibility" id="ep-eligibility" style="display:none;">
+          <div class="ep-eligibility-header">
+            <span class="ep-eligibility-label">Eligibility Criteria</span>
+            <span class="ep-eligibility-intake" id="ep-intake"></span>
+          </div>
+          <div class="ep-eligibility-body" id="ep-eligibility-body"></div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:16px; margin-bottom:8px;">
+            <label class="ep-eligibility-label" style="margin:0;">Additional details</label>
+            <div class="ep-tooltip-wrap">
+              <button class="ep-tooltip-btn" onclick="toggleTooltip(this)" type="button">?</button>
+              <div class="ep-tooltip-box">Explore the different schools and fields of study, including Aggregate Scores.</div>
+            </div>
+          </div>
+          <textarea class="ep-notes-textarea" id="ep-preferred-notes" placeholder="Add your notes and reflections here…"></textarea>
+          <div style="display:flex; justify-content:center; margin-top:20px;">
+            <button class="ep-save-continue-btn" onclick="saveEducationPathways()">Save changes</button>
+          </div>
+        </div>
+
+        <!-- Alternative pathway section -->
+        <div class="ep-section" style="margin-top: 8px;">
+          <h3 class="ep-section-title">Alternative Post Secondary Institution <span style="font-weight:400; color:#888;">(optional)</span></h3>
+          <p class="ep-section-sub">It's good to have a backup plan. Choose another post secondary institution pathway to explore as an alternative.</p>
+          <select class="ep-select" id="ep-alternative" onchange="updateAltEligibility()">
+            <option value="" disabled selected>Choose an alternative pathway</option>
+            <optgroup label="A-Levels">
+              <option value="jc">Junior College</option>
+              <option value="mi">Millennia Institute</option>
+            </optgroup>
+            <optgroup label="Diploma">
+              <option value="poly-diploma">Polytechnic Diploma</option>
+              <option value="poly-foundation">Polytechnic Foundation Programme</option>
+            </optgroup>
+            <optgroup label="Higher NITEC">
+              <option value="nitec-2yr">Higher Nitec Course (2-year pathway)</option>
+              <option value="nitec-3yr">Higher Nitec Course (3-year pathway)</option>
+            </optgroup>
+          </select>
+          <p class="ep-helper">This helps you keep your options open.</p>
+        </div>
+
+        <!-- Alternative eligibility criteria -->
+        <div class="ep-eligibility" id="ep-alt-eligibility" style="display:none;">
+          <div class="ep-eligibility-header">
+            <span class="ep-eligibility-label">Eligibility Criteria</span>
+            <span class="ep-eligibility-intake" id="ep-alt-intake"></span>
+          </div>
+          <div class="ep-eligibility-body" id="ep-alt-eligibility-body"></div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:16px; margin-bottom:8px;">
+            <label class="ep-eligibility-label" style="margin:0;">Additional details</label>
+            <div class="ep-tooltip-wrap">
+              <button class="ep-tooltip-btn" onclick="toggleTooltip(this)" type="button">?</button>
+              <div class="ep-tooltip-box">Explore the different schools and fields of study, including Aggregate Scores.</div>
+            </div>
+          </div>
+          <textarea class="ep-notes-textarea" id="ep-alt-notes" placeholder="Add your notes and reflections here…"></textarea>
+          <div style="display:flex; justify-content:center; margin-top:20px;">
+            <button class="ep-save-continue-btn" onclick="saveEducationPathways()">Save changes</button>
+          </div>
+        </div>
+        <button class="page-back-btn" onclick="navigate('set-your-goals')" style="margin-top:16px;">← Back to Set your goals</button>
+      </div>
+
+      <!-- Right: Hints -->
+      <div class="right-col" style="width:280px;">
+        <div class="hints-card">
+          <div class="hints-icon-wrap">
+            <svg width="56" height="50" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="10" width="38" height="30" rx="8" fill="#1f2d4e" opacity="0.85"/>
+              <text x="37" y="31" text-anchor="middle" font-size="16" fill="white" font-family="serif" font-weight="bold">?</text>
+              <rect x="4" y="4" width="38" height="30" rx="8" fill="white" stroke="#1f2d4e" stroke-width="2"/>
+              <text x="23" y="25" text-anchor="middle" font-size="16" fill="#1f2d4e" font-family="serif" font-weight="bold">?</text>
+              <path d="M12 34 L8 44 L20 37" fill="white" stroke="#1f2d4e" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="hints-title">Hints and Tips</h3>
+          <p class="hints-body">Explore different education pathways so you can make an informed choice on what's next.</p>
+          <div style="margin-top:4px; width:100%; text-align:left; border-top:1px solid #d8e0f0; padding-top:16px;">
+            <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px;">Relevant Links</div>
+            <a href="#" class="useful-tip-link">Pathway navigator →</a>
+            <a href="#" class="useful-tip-link">Post-Secondary pathways →</a>
+          </div>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY PERSONAL DEVELOPMENT
+  ════════════════════════════════════════════ -->
+  <div id="page-my-personal-development" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <a onclick="navigate('set-your-goals')">Set your goals</a>
+        <span class="sep">›</span>
+        <span class="current">My personal development</span>
+      </nav>
+      <h1>My personal development</h1>
+      <a class="back-link" onclick="navigate('set-your-goals')">← Back to Set your goals</a>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a onclick="navigate('my-purpose-statement')">My purpose statement</a>
+      <a onclick="navigate('my-aspirations')">My aspirations</a>
+      <a onclick="navigate('my-education-pathways')">My education pathways</a>
+      <a class="active" onclick="navigate('my-personal-development')">My personal development</a>
+      <a onclick="navigate('my-next-steps')">My next steps</a>
+    </div>
+    <main style="padding: 40px 32px; gap: 32px;">
+      <div style="flex:1 1 0; min-width:0;">
+
+        <h2 class="asp-page-title" style="font-size:28px; margin-bottom:20px;">My Personal Development</h2>
+
+        <!-- Intro card -->
+        <div class="pd-intro-card">
+          <p class="pd-intro-bold">Use this section to identify the skills you want to develop in alignment with your aspirations and the actions you can take to get there.</p>
+          <p class="pd-intro-sub">To get started, think about:</p>
+          <ul class="pd-intro-list">
+            <li>What activities do you find engaging?</li>
+            <li>Who do you look up to, and what is it about their life or actions that inspires you?</li>
+            <li>What kind of person do you want to become, and how does that shape the goals you set for yourself?</li>
+          </ul>
+        </div>
+
+        <!-- Goal forms container -->
+        <div id="pd-forms-container"></div>
+
+        <!-- Persistent Add Goal button -->
+        <button class="asp-add-btn" style="margin-top:0;" onclick="addGoalFromBottom()">+ &nbsp;Add a Goal</button>
+        <button class="page-back-btn" onclick="navigate('set-your-goals')" style="margin-top:16px;">← Back to Set your goals</button>
+      </div>
+      <div class="right-col" style="width:280px;">
+        <div class="hints-card">
+          <div class="hints-icon-wrap">
+            <svg width="56" height="50" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="10" width="38" height="30" rx="8" fill="#1f2d4e" opacity="0.85"/>
+              <text x="37" y="31" text-anchor="middle" font-size="16" fill="white" font-family="serif" font-weight="bold">?</text>
+              <rect x="4" y="4" width="38" height="30" rx="8" fill="white" stroke="#1f2d4e" stroke-width="2"/>
+              <text x="23" y="25" text-anchor="middle" font-size="16" fill="#1f2d4e" font-family="serif" font-weight="bold">?</text>
+              <path d="M12 34 L8 44 L20 37" fill="white" stroke="#1f2d4e" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="hints-title">Hints and Tips</h3>
+          <p class="hints-body">Head over to your activities and achievements page to record what you have done and track your progress along the way.</p>
+          <a href="#" class="favourites-btn">My activities and achievements →</a>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY NEXT STEPS
+  ════════════════════════════════════════════ -->
+  <div id="page-my-next-steps" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <a onclick="navigate('set-your-goals')">Set your goals</a>
+        <span class="sep">›</span>
+        <span class="current">My next steps</span>
+      </nav>
+      <h1>My next steps</h1>
+      <a class="back-link" onclick="navigate('set-your-goals')">← Back to Set your goals</a>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a onclick="navigate('my-purpose-statement')">My purpose statement</a>
+      <a onclick="navigate('my-aspirations')">My aspirations</a>
+      <a onclick="navigate('my-education-pathways')">My education pathways</a>
+      <a onclick="navigate('my-personal-development')">My personal development</a>
+      <a class="active" onclick="navigate('my-next-steps')">My next steps</a>
+    </div>
+    <main style="padding: 40px 32px; gap: 32px;">
+      <div style="flex:1 1 0; min-width:0;">
+
+        <h2 class="asp-page-title" style="font-size:28px; margin-bottom:20px;">My Next Steps</h2>
+
+        <!-- Intro card -->
+        <div class="pd-intro-card">
+          <p class="pd-intro-bold">Use this section to plan the steps that will move you towards your aspirations and/or education pathway, guided by your purpose.</p>
+          <p class="pd-intro-sub">To get started, think about:</p>
+          <ul class="pd-intro-list">
+            <li>What habits or routines would you like to develop to improve yourself?</li>
+            <li>Who do you look up to, and what is it about their life or actions that inspires you? How might you bring some of that into your own journey?</li>
+            <li>What are some challenges you might face, and how will you overcome them?</li>
+            <li>What checkpoints will help you stay on track?</li>
+          </ul>
+        </div>
+
+        <!-- Step forms container -->
+        <div id="ns-forms-container"></div>
+
+        <!-- Persistent Add Step button -->
+        <button class="asp-add-btn" style="margin-top:0;" onclick="nsAddStepFromBottom()">+ &nbsp;Add a Plan</button>
+        <button class="page-back-btn" onclick="navigate('set-your-goals')" style="margin-top:16px;">← Back to Set your goals</button>
+      </div>
+
+      <div class="right-col" style="width:280px;">
+        <div class="hints-card">
+          <div class="hints-icon-wrap">
+            <svg width="56" height="50" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="10" width="38" height="30" rx="8" fill="#1f2d4e" opacity="0.85"/>
+              <text x="37" y="31" text-anchor="middle" font-size="16" fill="white" font-family="serif" font-weight="bold">?</text>
+              <rect x="4" y="4" width="38" height="30" rx="8" fill="white" stroke="#1f2d4e" stroke-width="2"/>
+              <text x="23" y="25" text-anchor="middle" font-size="16" fill="#1f2d4e" font-family="serif" font-weight="bold">?</text>
+              <path d="M12 34 L8 44 L20 37" fill="white" stroke="#1f2d4e" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="hints-title">Hints and Tips</h3>
+          <p class="hints-body">Consider building your portfolio as part of your action plan, showcasing your achievements, skills and experiences.</p>
+          <a onclick="navigate('my-portfolio')" class="favourites-btn" style="cursor:pointer;">Build my portfolio →</a>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MY PORTFOLIO
+  ════════════════════════════════════════════ -->
+  <div id="page-my-portfolio" class="page">
+    <div class="hero">
+      <div class="hero-circle-lg"></div><div class="hero-circle-sm"></div><div class="hero-triangle"></div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a onclick="navigate('set-your-goals')">Home</a>
+        <span class="sep">›</span>
+        <a href="#">Plan your journey</a>
+        <span class="sep">›</span>
+        <span class="current">My portfolio</span>
+      </nav>
+      <h1>My portfolio</h1>
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <a class="back-link" onclick="navigate('set-your-goals')">← Back to home</a>
+        <button onclick="window.print()" title="Print this page" style="display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d0d4e8;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;font-family:'Lato',sans-serif;position:relative;z-index:1;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+
+    <div class="portfolio-tabs">
+      <a class="active" onclick="navigate('my-portfolio')">My activities &amp; achievements</a>
+      <a href="#">My quizzes</a>
+      <a href="#">My write-ups</a>
+      <a href="#">My interview prep</a>
+    </div>
+
+    <main>
+      <!-- Profile Banner Card -->
+      <div class="profile-card" style="flex:1 1 0;min-width:0;margin:0;">
+        <div class="profile-banner">
+          <svg class="doodles" viewBox="0 0 1200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="#9ab0d4" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+              <line x1="60" y1="10" x2="56" y2="28"/><line x1="72" y1="18" x2="68" y2="36"/>
+              <line x1="160" y1="5" x2="156" y2="23"/><line x1="172" y1="14" x2="168" y2="32"/>
+              <line x1="320" y1="8" x2="316" y2="26"/><line x1="332" y1="16" x2="328" y2="34"/>
+              <line x1="760" y1="5" x2="756" y2="23"/><line x1="772" y1="13" x2="768" y2="31"/>
+              <line x1="900" y1="8" x2="896" y2="26"/><line x1="912" y1="15" x2="908" y2="33"/>
+              <line x1="1050" y1="10" x2="1046" y2="28"/><line x1="1062" y1="18" x2="1058" y2="36"/>
+              <line x1="1150" y1="6" x2="1146" y2="24"/><line x1="1162" y1="14" x2="1158" y2="32"/>
+              <line x1="1100" y1="50" x2="1100" y2="72"/><line x1="1115" y1="40" x2="1115" y2="62"/>
+              <line x1="1130" y1="55" x2="1130" y2="77"/><line x1="850" y1="40" x2="850" y2="62"/>
+              <line x1="865" y1="55" x2="865" y2="77"/><line x1="200" y1="60" x2="200" y2="82"/><line x1="215" y1="45" x2="215" y2="67"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+              <path d="M30,55 Q80,30 140,65"/><polyline points="128,55 140,65 130,76"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+              <path d="M700,18 Q740,38 720,70"/><polyline points="710,60 720,70 730,60"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" stroke-linecap="round" opacity="0.7" transform="translate(260,90)">
+              <line x1="0" y1="-14" x2="0" y2="14"/><line x1="-14" y1="0" x2="14" y2="0"/>
+              <line x1="-10" y1="-10" x2="10" y2="10"/><line x1="10" y1="-10" x2="-10" y2="10"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="translate(420,55)">
+              <line x1="0" y1="-11" x2="0" y2="11"/><line x1="-11" y1="0" x2="11" y2="0"/>
+              <line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/>
+            </g>
+            <g stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" transform="translate(1070,30)">
+              <polygon points="0,-22 5,-8 20,-8 9,1 13,16 0,7 -13,16 -9,1 -20,-8 -5,-8"/>
+            </g>
+            <g stroke="#9ab8e0" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="translate(1160,75)">
+              <line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/>
+              <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65" transform="translate(80,105)">
+              <path d="M0,20 Q0,4 14,4 Q16,-6 30,-2 Q38,-10 50,0 Q62,-2 62,10 Q70,10 70,20 Z"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65" transform="translate(980,85)">
+              <path d="M0,22 Q0,6 16,6 Q18,-6 34,0 Q44,-12 58,0 Q72,-2 72,12 Q82,12 82,22 Z"/>
+            </g>
+            <g transform="translate(542,30)" opacity="0.95">
+              <path d="M0,5 C0,1 -6,-4 -10,0 C-14,4 -10,10 0,16 C10,10 14,4 10,0 C6,-4 0,1 0,5 Z" fill="#e8192c" stroke="none"/>
+            </g>
+            <g stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+              <line x1="548" y1="55" x2="538" y2="78"/><line x1="558" y1="50" x2="553" y2="76"/><line x1="568" y1="48" x2="570" y2="74"/>
+            </g>
+            <g stroke="#e8192c" stroke-width="3" stroke-linecap="round" opacity="0.9">
+              <line x1="560" y1="62" x2="553" y2="82"/><line x1="572" y1="58" x2="572" y2="80"/>
+            </g>
+            <circle cx="537" cy="72" r="3" fill="#1a1a2e" opacity="0.7"/>
+            <g stroke="#333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" transform="translate(760,110) scale(0.9)">
+              <ellipse cx="20" cy="10" rx="18" ry="10" stroke="#555"/>
+              <path d="M36,6 Q46,2 42,10"/><circle cx="32" cy="5" r="1.5" fill="#333" stroke="none"/>
+              <line x1="16" y1="20" x2="12" y2="32"/><line x1="24" y1="20" x2="22" y2="32"/><path d="M6,12 Q0,8 4,5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="profile-lower">
+          <div class="profile-avatar">
+            <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="32" r="22" fill="#a0aab8"/>
+              <path d="M10,110 Q10,68 50,68 Q90,68 90,110 Z" fill="#a0aab8"/>
+            </svg>
+          </div>
+          <div class="profile-edit" title="Edit profile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <div class="profile-name"></div>
+          <div class="profile-divider"></div>
+          <div class="profile-email">@</div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-col">
+      <!-- Tasks Card -->
+      <div class="tasks-card">
+        <div class="tasks-banner">
+          <svg class="doodles2" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="#9ab0d4" stroke-width="2" stroke-linecap="round" opacity="0.65">
+              <line x1="20" y1="8" x2="17" y2="22"/><line x1="30" y1="14" x2="27" y2="28"/>
+              <line x1="220" y1="6" x2="217" y2="20"/><line x1="232" y1="12" x2="229" y2="26"/>
+              <line x1="245" y1="30" x2="245" y2="48"/><line x1="255" y1="20" x2="255" y2="38"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+              <path d="M120,12 Q150,28 138,58"/><polyline points="128,50 138,58 148,50"/>
+            </g>
+            <g transform="translate(190,22)" opacity="0.55">
+              <path d="M0,4 C0,1 -5,-3 -8,0 C-11,3 -8,8 0,13 C8,8 11,3 8,0 C5,-3 0,1 0,4 Z" fill="none" stroke="#8fa8d0" stroke-width="1.5"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" stroke-linecap="round" opacity="0.65" transform="translate(50,65)">
+              <line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/>
+              <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
+            </g>
+            <g stroke="#8fa8d0" stroke-width="1.8" stroke-linecap="round" opacity="0.5" transform="translate(18,42)">
+              <line x1="0" y1="-8" x2="0" y2="8"/><line x1="-8" y1="0" x2="8" y2="0"/>
+              <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="6" y1="-6" x2="-6" y2="6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tasks-badge-wrap">
+          <div class="tasks-badge"><span class="count">0</span><span class="label">Tasks done</span></div>
+        </div>
+        <div class="tasks-list">
+          <div class="task-item"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My activities &amp; achievements</div>
+          <div class="task-item"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My quizzes</div>
+          <div class="task-item"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My write-ups</div>
+          <div class="task-item"><div class="task-check"><svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>My interview prep</div>
+        </div>
+      </div>
+
+      <!-- Favourites Card -->
+      <div class="favourites-card">
+        <div class="favourites-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16,27 C16,27 4,19 4,11 C4,7.13 7.13,4 11,4 C13.08,4 14.94,4.93 16,6.36 C17.06,4.93 18.92,4 21,4 C24.87,4 28,7.13 28,11 C28,19 16,27 16,27 Z" stroke="#c87090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h3>My favourites</h3>
+        <p>Find all your saved items quickly and easily</p>
+        <a href="#" class="favourites-btn">See all favourites →</a>
+      </div>
+      </div><!-- end .right-col -->
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SHARED FOOTER
+  ════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-agency">SkillsFuture Singapore Agency</div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>MySkillsFuture portals</h4>
+          <ul>
+            <li><a href="#">Primary</a></li><li><a href="#">Secondary</a></li>
+            <li><a href="#">Pre-university</a></li><li><a href="#">Applied Learning Modules</a></li>
+            <li><a href="#">Adults and tertiary students</a></li><li><a href="#">Teachers</a></li>
+            <li><a href="#">Parents of primary students</a></li><li><a href="#">Parents of secondary students</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Discover yourself</h4>
+          <ul><li><a href="#">Career interest</a></li><li><a href="#">Skills confidence</a></li><li><a href="#">Work values</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore opportunities</h4>
+          <ul><li><a href="#">SchoolFinder</a></li><li><a href="#">CourseFinder</a></li><li><a href="#">Explore industries</a></li><li><a href="#">Explore occupations</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Plan your journey</h4>
+          <ul>
+            <li><a href="#">Pathway navigator</a></li>
+            <li><a onclick="navigate('set-your-goals')" style="cursor:pointer;">Set your goals</a></li>
+            <li><a href="#">Prepare for post-secondary</a></li>
+            <li><a onclick="navigate('my-portfolio')" style="cursor:pointer;">Build your portfolio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul><li><a href="#">Knowledge hub</a></li><li><a href="#">ECG resources</a></li><li><a href="#">FAQs and user guides</a></li><li><a href="#">Events</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-assoc">
+      <span class="assoc-label">In association with:</span>
+      <div class="assoc-logos">
+        <div class="moe-logo"><div class="moe-crest">🏛️</div><div class="moe-text">Ministry of Education<br>SINGAPORE</div></div>
+        <div class="sf-sg-logo">SKILLS<em>future</em> SG</div>
+      </div>
+      <div class="assoc-divider"></div>
+      <span class="initiative-label">An initiative of:</span>
+      <div class="sf-initiative-logo"><div class="sf-icon">📘</div>SKILLS<em>future</em></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-top"><a href="#">Contact</a><a href="#">Reach.gov.sg <span class="ext-icon">↗</span></a></div>
+      <div class="footer-bottom-mid">
+        <div class="footer-legal-links">
+          <a href="#">Report Vulnerability <span class="ext-icon">↗</span></a>
+          <a href="#">Privacy Statement</a>
+          <a href="#">Terms of use</a>
+        </div>
+        <div class="footer-copy">© 2026 Government of Singapore<br>Last Updated 01 Jan 2021</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADD INDUSTRY MODAL -->
+  <div class="add-industry-modal-overlay" id="add-industry-modal">
+    <div class="add-industry-modal">
+      <div class="modal-header">
+        <h2>Add Industry</h2>
+        <button class="modal-close" onclick="closeAddIndustryModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="industry-select">Select an industry</label>
+        <select class="industry-select" id="industry-select">
+          <option value="" disabled selected>Choose an industry…</option>
+          <option>Aerospace & Aviation</option>
+          <option>Agriculture & Food Production</option>
+          <option>Architecture & Urban Planning</option>
+          <option>Arts, Design & Creative Industries</option>
+          <option>Automotive & Transportation</option>
+          <option>Banking & Financial Services</option>
+          <option>Biotechnology & Life Sciences</option>
+          <option>Chemical & Materials Science</option>
+          <option>Civil Engineering & Construction</option>
+          <option>Clean Energy & Renewables</option>
+          <option>Consumer Goods & Retail</option>
+          <option>Cybersecurity & Information Security</option>
+          <option>Data Science & Analytics</option>
+          <option>Defence & Public Safety</option>
+          <option>E-Commerce & Logistics</option>
+          <option>Education & EdTech</option>
+          <option>Environmental & Sustainability</option>
+          <option>Fashion & Textiles</option>
+          <option>Film, Media & Entertainment</option>
+          <option>Food & Beverage</option>
+          <option>Gaming & Interactive Media</option>
+          <option>Government & Public Administration</option>
+          <option>Healthcare & Medicine</option>
+          <option>Hospitality & Tourism</option>
+          <option>Human Resources & Talent Management</option>
+          <option>Information Technology & Software</option>
+          <option>Insurance & Risk Management</option>
+          <option>Legal & Compliance</option>
+          <option>Logistics & Supply Chain</option>
+          <option>Manufacturing & Industrial</option>
+          <option>Marine & Maritime</option>
+          <option>Marketing & Advertising</option>
+          <option>Non-Profit & Social Services</option>
+          <option>Oil, Gas & Energy</option>
+          <option>Pharmaceuticals</option>
+          <option>Property & Real Estate</option>
+          <option>Publishing & Journalism</option>
+          <option>Sports & Recreation</option>
+          <option>Telecommunications</option>
+          <option>Veterinary & Animal Sciences</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeAddIndustryModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmAddIndustry()">Add Industry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVE SUCCESS MODAL -->
+  <div class="modal-overlay" id="save-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="check-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Saved Successfully</h2>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Your changes have been saved. You can come back and update them anytime.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-close-btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollToCard(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const tabsBar = document.getElementById('syg-tabs');
+      const offset = (tabsBar ? tabsBar.offsetHeight : 0) + 16;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+
+      // Update active tab
+      const tabs = document.querySelectorAll('#syg-tabs a');
+      const cardOrder = ['card-purpose','card-aspirations','card-education','card-personal','card-nextsteps'];
+      tabs.forEach((t, i) => t.classList.toggle('active', cardOrder[i] === id));
+    }
+
+    // Highlight tab on scroll for set-your-goals page
+    window.addEventListener('scroll', () => {
+      if (!document.getElementById('page-set-your-goals').classList.contains('active')) return;
+      const cardOrder = ['card-purpose','card-aspirations','card-education','card-personal','card-nextsteps'];
+      const tabsBar = document.getElementById('syg-tabs');
+      const offset = (tabsBar ? tabsBar.offsetHeight : 0) + 32;
+      let active = 0;
+      cardOrder.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) active = i;
+      });
+      document.querySelectorAll('#syg-tabs a').forEach((t, i) => t.classList.toggle('active', i === active));
+    });
+
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) { target.classList.add('active'); }
+      window.scrollTo(0, 0);
+      if (page === 'my-education-pathways') { restoreEducationPathways(); syncPathwayDropdowns(); }
+    }
+
+    // ── ASPIRATIONS PAGE ──
+    let aspIndustryId = 1;
+
+    function updateAspCounts() {
+      const cards = document.querySelectorAll('.asp-industry-card');
+      let occTotal = document.querySelectorAll('.asp-occ-tag').length;
+
+      ['asp-industry-count', 'syg-industry-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = cards.length;
+          el.classList.add('count-flash');
+          setTimeout(() => el.classList.remove('count-flash'), 400);
+        }
+      });
+      ['asp-occ-count', 'syg-occ-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = occTotal;
+          el.classList.add('count-flash');
+          setTimeout(() => el.classList.remove('count-flash'), 400);
+        }
+      });
+
+      // Update aspirations task completion
+      tasksDone.aspirations = cards.length > 0 && occTotal > 0;
+      updateTasksDone();
+
+      // Toggle empty state vs progress view
+      const sygAspBody = document.getElementById('syg-asp-card-body');
+      const sygAspProgress = document.getElementById('syg-asp-progress');
+      if (sygAspBody) {
+        if (cards.length === 0) {
+          sygAspBody.className = 'purpose-card-body empty-card-body';
+          sygAspBody.querySelector('p').style.display = '';
+          if (sygAspProgress) sygAspProgress.style.display = 'none';
+          return;
+        } else {
+          sygAspBody.className = 'purpose-card-body';
+          sygAspBody.style.cssText = 'padding:0; display:block;';
+          sygAspBody.querySelector('p').style.display = 'none';
+          if (sygAspProgress) sygAspProgress.style.cssText = 'margin:0; border:none; border-radius:0; width:100%;';
+        }
+      }
+      const indListEl = document.getElementById('syg-industry-list');
+      const occListEl = document.getElementById('syg-occ-list');
+      if (!indListEl || !occListEl) return;
+      indListEl.innerHTML = '';
+      occListEl.innerHTML = '';
+
+      cards.forEach(card => {
+        const name = card.querySelector('.asp-industry-name').textContent.trim();
+        const occs = Array.from(card.querySelectorAll('.asp-occ-tag span')).map(s => s.textContent.trim());
+
+        // Industry name in left column
+        const indItem = document.createElement('div');
+        indItem.className = 'syg-industry-name';
+        indItem.textContent = name;
+        indListEl.appendChild(indItem);
+
+        // Occupations in right column, aligned to same row as industry
+        const occItem = document.createElement('div');
+        occItem.style.cssText = 'display:flex; flex-wrap:wrap; gap:4px; min-height:22px;';
+        if (occs.length) {
+          occItem.innerHTML = occs.map(o => `<span class="syg-occ-tag">${o}</span>`).join('');
+        } else {
+          occItem.innerHTML = `<span class="syg-no-occ">—</span>`;
+        }
+        occListEl.appendChild(occItem);
+      });
+    }
+
+    function addOccupation(input, id) {
+      const val = input.value.trim();
+      if (!val) return;
+      const list = document.getElementById('asp-occ-list-' + id);
+      const tag = document.createElement('div');
+      tag.className = 'asp-occ-tag';
+      tag.innerHTML = `<span>${val}</span><button>×</button>`;
+      tag.querySelector('button').addEventListener('click', () => {
+        tag.remove();
+        updateAspCounts();
+      });
+      list.appendChild(tag);
+      input.value = '';
+      updateAspCounts();
+    }
+
+    function addIndustry() {
+      document.getElementById('industry-select').value = '';
+      document.getElementById('add-industry-modal').classList.add('open');
+    }
+
+    function closeAddIndustryModal() {
+      document.getElementById('add-industry-modal').classList.remove('open');
+    }
+
+    function confirmAddIndustry() {
+      const select = document.getElementById('industry-select');
+      const name = select.value;
+      if (!name) return;
+      closeAddIndustryModal();
+      aspIndustryId++;
+      const id = aspIndustryId;
+      const container = document.getElementById('asp-industries');
+      const card = document.createElement('div');
+      card.className = 'asp-industry-card';
+      card.dataset.id = id;
+      card.innerHTML = `
+        <h3 class="asp-industry-name" contenteditable="true" spellcheck="false">${name}</h3>
+        <p class="asp-occ-title">Occupations that align to your interest</p>
+        <p class="asp-occ-sub">Add occupations below</p>
+        <div class="asp-occ-list" id="asp-occ-list-${id}"></div>
+        <div class="asp-occ-input-row">
+          <input type="text" class="asp-occ-input" placeholder="Add occupation..." onkeydown="if(event.key==='Enter'){addOccupation(this,${id})}">
+          <button class="asp-occ-add-btn" onclick="addOccupation(this.previousElementSibling,${id})">+</button>
+        </div>
+        <div class="asp-learnt-section">
+          <label class="asp-learnt-label">Interesting Things I Learnt</label>
+          <textarea class="asp-learnt-textarea" placeholder="Eg. Industry insights, career progression pathways, education qualifications and skills required…"></textarea>
+        </div>
+        <div class="asp-remove-row">
+          <button class="asp-remove-btn" onclick="removeIndustry(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            Remove Industry
+          </button>
+        </div>`;
+      container.appendChild(card);
+      card.querySelector('.asp-industry-name').addEventListener('input', updateAspCounts);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateAspCounts();
+    }
+
+    document.getElementById('add-industry-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeAddIndustryModal();
+    });
+
+    function removeIndustry(btn) {
+      btn.closest('.asp-industry-card').remove();
+      updateAspCounts();
+    }
+
+    // ── EDUCATION PATHWAYS ──
+    const eligibilityData = {
+      jc: {
+        intake: '',
+        body: `<p>To be eligible for admission to a JC course, you must meet these 2 criteria:</p>
+               <ul style="margin: 8px 0 12px 20px; line-height:1.7;">
+                 <li>Your L1R4 gross aggregate score (computed using G3 subjects) must not exceed 16.</li>
+                 <li>You must meet the grade requirements for specific subjects.</li>
+               </ul>
+               <p>For information on changes to the admission criteria, please visit the <a href="https://www.moe.gov.sg/news/press-releases/20240304-infosheet-2-full-sbb-related-changes-on-sec-examination-timetable-polytechnic-year-1-admission-criteria" target="_blank" style="color:#3d4fc4;">MOE website</a>.</p>`
+      },
+      mi: {
+        intake: '',
+        body: `<p>To be eligible for admission to a course in MI, you must meet these 2 criteria:</p>
+               <ul style="margin: 8px 0 12px 20px; line-height:1.7;">
+                 <li>Your L1R4 gross aggregate score (computed using G3 subjects) must not exceed 20.</li>
+                 <li>You must meet the grade requirements for specific subjects.</li>
+               </ul>
+               <p>For more information on admission criteria, please visit the <a href="https://www.moe.gov.sg/post-secondary/admissions/jae/junior-colleges-and-millennia-institute" target="_blank" style="color:#3d4fc4;">MOE website</a>.</p>`
+      },
+      'poly-diploma': {
+        intake: '',
+        body: `<p><strong>AY2027 intake and before</strong><br>Students must obtain 26 points or better for the net ELR2B2 (English Language, two Relevant subjects and two Best subjects) and meet the Minimum Entry Requirements. For the Diploma in Nursing, students must obtain 28 points or better for the net ELR2B2.</p>
+               <p><strong>From AY2028 intake</strong><br>One Best [B] subject can be fulfilled at G2 or G3 as part of the ELR2B2 aggregate score for admission to Polytechnic Year 1. Students who offer both [B] subjects at G3 will have the [B] subject with a lower grade mapped from G3 to G2. The net aggregate cut-off will be adjusted from 26 points to 22 points. For the Diploma in Nursing, students must obtain 24 points or better for the net ELR2B2.</p>
+               <p>For more information, please visit the <a href="https://www.moe.gov.sg/news/press-releases/20240304-infosheet-2-full-sbb-related-changes-on-sec-examination-timetable-polytechnic-year-1-admission-criteria" target="_blank" style="color:#3d4fc4;">MOE website</a>.</p>`
+      },
+      'poly-foundation': {
+        intake: '',
+        body: `<p><strong>AY2027 intake and before</strong><br>Secondary 4 Normal (Academic) students who sat for the GCE N-Level examinations as a school candidate in the preceding year, and meet both requirements, may apply for the PFP:</p>
+               <ul style="margin: 8px 0 12px 20px; line-height:1.7;">
+                 <li>Obtain a raw ELMAB3 score of 12 points or better, excluding CCA bonus points.</li>
+                 <li>Meet subject-specific requirements.</li>
+               </ul>
+               <p>Students will enter one of three key broad clusters — Science; Humanities, Art, Media and Business; or Design, Engineering & Technology.</p>
+               <p><strong>From AY2028 intake</strong><br>The PFP will be expanded to allow students taking all G3 subjects, a mix of G2 and G3 subjects, or all G2 subjects to access the PFP, where G3 grades will be mapped to the G2 equivalent based on the grade mapping table. Students must obtain a raw ELMAB3 score of 12 points or better, excluding CCA bonus points, and meet subject-specific requirements.</p>`
+      },
+      'nitec-2yr': {
+        intake: 'From AY2028 intake',
+        body: `<p>Students who offer 4G1 subjects will join Year 1 of Higher Nitec, and may be offered the accelerated pathway if they meet academic requirements during their Year 1 Semester 1 examinations. This pathway will allow them to attain a Higher Nitec in a shorter duration of about two years.</p>
+               <p>Admission requirements for direct entry into Year 2 for all Higher Nitec courses will be set at G2. Students must obtain an ELMAB3 aggregate of 19 points or better, based on G2 grades. G3 grades will be mapped to G2 based on the grade mapping table.</p>`
+      },
+      'nitec-3yr': {
+        intake: 'From AY2028 intake',
+        body: `<p>Admission requirements for entry into 3-year Higher Nitec courses will be set at G1. The ITE aggregate score will be computed based on four G1 subjects, so G3 and G2 grades will be mapped to G1 based on the grade mapping table.</p>
+               <p>For information on the entry requirement to each course, please visit the <a href="https://www.ite.edu.sg/courses/full-time-courses/nitec-and-3-year-higher-nitec" target="_blank" style="color:#3d4fc4;">ITE website</a>.</p>`
+      }
+    };
+
+    function toggleTooltip(btn) {
+      const box = btn.nextElementSibling;
+      const isOpen = box.classList.contains('open');
+      document.querySelectorAll('.ep-tooltip-box.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) box.classList.add('open');
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.ep-tooltip-wrap')) {
+        document.querySelectorAll('.ep-tooltip-box.open').forEach(el => el.classList.remove('open'));
+      }
+    });
+
+    function updateEligibility() {
+      const val = document.getElementById('ep-preferred').value;
+      const section = document.getElementById('ep-eligibility');
+      if (!val || !eligibilityData[val]) { section.style.display = 'none'; return; }
+      const data = eligibilityData[val];
+      document.getElementById('ep-intake').textContent = data.intake;
+      document.getElementById('ep-eligibility-body').innerHTML = data.body;
+      section.style.display = 'block';
+    }
+
+    // ── MY PERSONAL DEVELOPMENT ──
+    const pdGoals = [];
+    let pdFormCount = 0;
+
+    function createGoalForm() {
+      const id = ++pdFormCount;
+      const card = document.createElement('div');
+      card.className = 'pd-goal-card';
+      card.id = `pd-card-${id}`;
+      card.innerHTML = `
+        <h3 class="pd-goal-title" id="pd-title-${id}">Add a New Goal</h3>
+        <div class="pd-field">
+          <label class="pd-label">1. Skill that I want to develop</label>
+          <input type="text" class="pd-input" id="pd-skill-${id}" placeholder="e.g. Public speaking, coding, leadership…">
+        </div>
+        <div class="pd-field">
+          <label class="pd-label">2. Why does this skill matter to me?</label>
+          <textarea class="pd-textarea" id="pd-why-${id}" placeholder="What motivates you to develop this skill?"></textarea>
+        </div>
+        <div class="pd-field">
+          <label class="pd-label" style="display:flex; align-items:center; gap:8px;">
+            3. Actions I can take to achieve this skill
+            <div class="ep-tooltip-wrap">
+              <button class="ep-tooltip-btn" onclick="toggleTooltip(this)" type="button">?</button>
+              <div class="ep-tooltip-box">To get started, think about:<br>• What can you do to start practising this skill?<br>• Who can you learn from or talk to?<br>• What resources, activities, or experiences could help you improve?<br>• What checkpoints will help you stay on track?</div>
+            </div>
+          </label>
+          <textarea class="pd-textarea" id="pd-actions-${id}" placeholder="What steps will you take?"></textarea>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button class="pd-save-btn" id="pd-save-btn-${id}">Save Goal</button>
+        </div>`;
+      document.getElementById('pd-forms-container').appendChild(card);
+
+      document.getElementById(`pd-save-btn-${id}`).onclick = () => saveGoal(id);
+      document.getElementById(`pd-skill-${id}`).focus();
+    }
+
+    function pdGetEntry(id) {
+      return {
+        skill: document.getElementById(`pd-skill-${id}`).value.trim(),
+        why: document.getElementById(`pd-why-${id}`).value.trim(),
+        actions: document.getElementById(`pd-actions-${id}`).value.trim()
+      };
+    }
+
+    function pdLockForm(id) {
+      [`pd-skill-${id}`, `pd-why-${id}`, `pd-actions-${id}`].forEach(fid => {
+        document.getElementById(fid).disabled = true;
+      });
+      document.getElementById(`pd-title-${id}`).textContent = document.getElementById(`pd-skill-${id}`).value.trim();
+      const saveBtn = document.getElementById(`pd-save-btn-${id}`);
+      saveBtn.textContent = 'Edit Goal';
+      saveBtn.onclick = () => pdUnlockForm(id);
+      // Add delete button if not already present
+      if (!document.getElementById(`pd-del-btn-${id}`)) {
+        const delBtn = document.createElement('button');
+        delBtn.id = `pd-del-btn-${id}`;
+        delBtn.className = 'asp-remove-btn';
+        delBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Delete Goal`;
+        delBtn.onclick = () => {
+          document.getElementById(`pd-card-${id}`).remove();
+          const idx = pdGoals.findIndex(g => g._id === id);
+          if (idx >= 0) pdGoals.splice(idx, 1);
+          updateSygPdCard();
+        };
+        saveBtn.parentElement.appendChild(delBtn);
+      }
+    }
+
+    function pdUnlockForm(id) {
+      [`pd-skill-${id}`, `pd-why-${id}`, `pd-actions-${id}`].forEach(fid => {
+        document.getElementById(fid).disabled = false;
+      });
+      document.getElementById(`pd-title-${id}`).textContent = 'Add a New Goal';
+      const saveBtn = document.getElementById(`pd-save-btn-${id}`);
+      saveBtn.textContent = 'Save Goal';
+      saveBtn.onclick = () => saveGoal(id);
+      document.getElementById(`pd-skill-${id}`).focus();
+    }
+
+    function saveGoal(id) {
+      const entry = pdGetEntry(id);
+      if (!entry.skill) { document.getElementById(`pd-skill-${id}`).focus(); return; }
+      // Update or push
+      const existing = pdGoals.findIndex(g => g._id === id);
+      if (existing >= 0) pdGoals[existing] = { ...entry, _id: id };
+      else pdGoals.push({ ...entry, _id: id });
+      updateSygPdCard();
+      pdLockForm(id);
+    }
+
+    function addGoalFromBottom() {
+      // Lock any open unsaved form first
+      const forms = document.querySelectorAll('#pd-forms-container .pd-goal-card');
+      if (forms.length > 0) {
+        const lastCard = forms[forms.length - 1];
+        const lastId = parseInt(lastCard.id.replace('pd-card-', ''));
+        const entry = pdGetEntry(lastId);
+        if (entry.skill) {
+          const existing = pdGoals.findIndex(g => g._id === lastId);
+          if (existing >= 0) pdGoals[existing] = { ...entry, _id: lastId };
+          else pdGoals.push({ ...entry, _id: lastId });
+          updateSygPdCard();
+          pdLockForm(lastId);
+        }
+      }
+      createGoalForm();
+      // Scroll to new form
+      const container = document.getElementById('pd-forms-container');
+      container.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Initialise first form
+    createGoalForm();
+
+    // ── MY NEXT STEPS ──
+    const nsSteps = [];
+    let nsFormCount = 0;
+
+    function createStepForm() {
+      const id = ++nsFormCount;
+      const card = document.createElement('div');
+      card.className = 'pd-goal-card';
+      card.id = `ns-card-${id}`;
+      card.innerHTML = `
+        <h3 class="pd-goal-title" id="ns-title-${id}">Add a New Plan</h3>
+        <div class="pd-field">
+          <label class="pd-label">1. My Next Steps</label>
+          <input type="text" class="pd-input" id="ns-step-${id}" placeholder="e.g. Research polytechnic courses, attend open house…">
+        </div>
+        <div class="pd-field">
+          <label class="pd-label" style="display:flex; align-items:center; gap:8px;">
+            2. Additional notes
+            <div class="ep-tooltip-wrap">
+              <button class="ep-tooltip-btn" onclick="toggleTooltip(this)" type="button">?</button>
+              <div class="ep-tooltip-box">You may include here updates on your progress or reflections after speaking to your parents, teachers and/or ECG Counsellors.</div>
+            </div>
+          </label>
+          <textarea class="pd-textarea" id="ns-why-${id}"></textarea>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button class="pd-save-btn" id="ns-save-btn-${id}">Save Plan</button>
+        </div>`;
+      document.getElementById('ns-forms-container').appendChild(card);
+      document.getElementById(`ns-save-btn-${id}`).onclick = () => saveStep(id);
+      document.getElementById(`ns-step-${id}`).focus();
+    }
+
+    function nsGetEntry(id) {
+      return {
+        step: document.getElementById(`ns-step-${id}`).value.trim(),
+        why: document.getElementById(`ns-why-${id}`).value.trim()
+      };
+    }
+
+    function nsLockForm(id) {
+      [`ns-step-${id}`, `ns-why-${id}`].forEach(fid => {
+        document.getElementById(fid).disabled = true;
+      });
+      document.getElementById(`ns-title-${id}`).textContent = document.getElementById(`ns-step-${id}`).value.trim();
+      const saveBtn = document.getElementById(`ns-save-btn-${id}`);
+      saveBtn.textContent = 'Edit Plan';
+      saveBtn.onclick = () => nsUnlockForm(id);
+      // Add delete button if not already present
+      if (!document.getElementById(`ns-del-btn-${id}`)) {
+        const delBtn = document.createElement('button');
+        delBtn.id = `ns-del-btn-${id}`;
+        delBtn.className = 'asp-remove-btn';
+        delBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Delete Plan`;
+        delBtn.onclick = () => {
+          document.getElementById(`ns-card-${id}`).remove();
+          const idx = nsSteps.findIndex(s => s._id === id);
+          if (idx >= 0) nsSteps.splice(idx, 1);
+          updateSygNsCard();
+        };
+        saveBtn.parentElement.appendChild(delBtn);
+      }
+    }
+
+    function nsUnlockForm(id) {
+      [`ns-step-${id}`, `ns-why-${id}`].forEach(fid => {
+        document.getElementById(fid).disabled = false;
+      });
+      document.getElementById(`ns-title-${id}`).textContent = 'Add a New Plan';
+      const saveBtn = document.getElementById(`ns-save-btn-${id}`);
+      saveBtn.textContent = 'Save Plan';
+      saveBtn.onclick = () => saveStep(id);
+      document.getElementById(`ns-step-${id}`).focus();
+    }
+
+    function saveStep(id) {
+      const entry = nsGetEntry(id);
+      if (!entry.step) { document.getElementById(`ns-step-${id}`).focus(); return; }
+      const existing = nsSteps.findIndex(s => s._id === id);
+      if (existing >= 0) nsSteps[existing] = { ...entry, _id: id };
+      else nsSteps.push({ ...entry, _id: id });
+      updateSygNsCard();
+      nsLockForm(id);
+    }
+
+    function nsAddStepFromBottom() {
+      const forms = document.querySelectorAll('#ns-forms-container .pd-goal-card');
+      if (forms.length > 0) {
+        const lastCard = forms[forms.length - 1];
+        const lastId = parseInt(lastCard.id.replace('ns-card-', ''));
+        const entry = nsGetEntry(lastId);
+        if (entry.step) {
+          const existing = nsSteps.findIndex(s => s._id === lastId);
+          if (existing >= 0) nsSteps[existing] = { ...entry, _id: lastId };
+          else nsSteps.push({ ...entry, _id: lastId });
+          updateSygNsCard();
+          nsLockForm(lastId);
+        }
+      }
+      createStepForm();
+      document.getElementById('ns-forms-container').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateSygNsCard() {
+      tasksDone.nextsteps = nsSteps.length > 0;
+      updateTasksDone();
+      const card = document.getElementById('syg-ns-body');
+      if (!card) return;
+      if (nsSteps.length === 0) {
+        card.className = 'purpose-card-body empty-card-body';
+        card.innerHTML = '<p class="empty-card-text">Click the pencil icon to add your next steps.</p>';
+        return;
+      }
+      card.className = 'purpose-card-body';
+      card.style.cssText = 'padding: 20px 24px; display:block;';
+      card.innerHTML = `<ul style="margin:0;padding-left:20px;line-height:1.8;">` +
+        nsSteps.map(s => `<li style="font-size:14px;color:#333;">${s.step}</li>`).join('') +
+        `</ul>`;
+    }
+
+    // Initialise first step form
+    createStepForm();
+
+    function updateSygPdCard() {
+      tasksDone.personal = pdGoals.length > 0;
+      updateTasksDone();
+      const card = document.getElementById('syg-pd-body');
+      if (!card) return;
+      if (pdGoals.length === 0) {
+        card.className = 'purpose-card-body empty-card-body';
+        card.innerHTML = '<p class="empty-card-text">Click the pencil icon to add your personal development goals.</p>';
+        return;
+      }
+      card.className = 'purpose-card-body';
+      card.style.cssText = 'padding: 20px 24px; display:block;';
+      card.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;">` +
+        pdGoals.map(g => `<span class="syg-occ-tag" style="font-size:13px;">${g.skill}</span>`).join('') +
+        `</div>`;
+    }
+
+    // ── EDUCATION PATHWAYS SAVE/RESTORE ──
+    const epSaved = { preferred: '', preferredNotes: '', alternative: '', altNotes: '' };
+
+    function saveEducationPathways() {
+      epSaved.preferred = document.getElementById('ep-preferred').value;
+      epSaved.preferredNotes = (document.getElementById('ep-preferred-notes') || {}).value || '';
+      epSaved.alternative = document.getElementById('ep-alternative').value;
+      epSaved.altNotes = (document.getElementById('ep-alt-notes') || {}).value || '';
+      tasksDone.education = !!epSaved.preferred;
+      updateSygEducationCard();
+      updateTasksDone();
+      syncPathwayDropdowns();
+      document.getElementById('save-modal').classList.add('open');
+    }
+
+    function syncPathwayDropdowns() {
+      const prefSelect = document.getElementById('ep-preferred');
+      const altSelect = document.getElementById('ep-alternative');
+      const savedPref = epSaved.preferred;
+      const savedAlt = epSaved.alternative;
+
+      // Update alternative dropdown: disable the saved preferred option
+      Array.from(altSelect.options).forEach(opt => {
+        opt.disabled = opt.value && opt.value === savedPref;
+        opt.style.color = opt.disabled ? '#ccc' : '';
+      });
+      // If current alt selection is now disabled, reset it
+      if (altSelect.value === savedPref) {
+        altSelect.value = '';
+        updateAltEligibility();
+      }
+
+      // Update preferred dropdown: disable the saved alternative option
+      Array.from(prefSelect.options).forEach(opt => {
+        opt.disabled = opt.value && opt.value === savedAlt;
+        opt.style.color = opt.disabled ? '#ccc' : '';
+      });
+      // If current preferred selection is now disabled, reset it
+      if (prefSelect.value === savedAlt) {
+        prefSelect.value = '';
+        updateEligibility();
+      }
+    }
+
+    function updateSygEducationCard() {
+      const card = document.getElementById('syg-education-body');
+      if (!card) return;
+      const prefLabel = epSaved.preferred
+        ? document.querySelector(`#ep-preferred option[value="${epSaved.preferred}"]`)?.textContent || ''
+        : '';
+      const altLabel = epSaved.alternative
+        ? document.querySelector(`#ep-alternative option[value="${epSaved.alternative}"]`)?.textContent || ''
+        : '';
+
+      if (!prefLabel && !altLabel) {
+        card.className = 'purpose-card-body empty-card-body';
+        card.innerHTML = '<p class="empty-card-text">Click the pencil icon to add your education pathways.</p>';
+        return;
+      }
+
+      card.className = 'purpose-card-body';
+      card.style.padding = '20px 24px';
+      card.style.display = 'block';
+      let html = '';
+      if (prefLabel) {
+        html += `<div style="margin-bottom:${altLabel ? '14px' : '0'}">
+          <div style="font-size:12px;font-weight:700;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;">Preferred Pathway</div>
+          <div style="font-size:15px;font-weight:700;color:#1f2d4e;">${prefLabel}</div>
+        </div>`;
+      }
+      if (altLabel) {
+        html += `<div>
+          <div style="font-size:12px;font-weight:700;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;">Alternative Pathway</div>
+          <div style="font-size:15px;font-weight:700;color:#1f2d4e;">${altLabel}</div>
+        </div>`;
+      }
+      card.innerHTML = html;
+    }
+
+    function restoreEducationPathways() {
+      if (epSaved.preferred) {
+        document.getElementById('ep-preferred').value = epSaved.preferred;
+        updateEligibility();
+        if (epSaved.preferredNotes) document.getElementById('ep-preferred-notes').value = epSaved.preferredNotes;
+      }
+      if (epSaved.alternative) {
+        document.getElementById('ep-alternative').value = epSaved.alternative;
+        updateAltEligibility();
+        if (epSaved.altNotes) document.getElementById('ep-alt-notes').value = epSaved.altNotes;
+      }
+    }
+
+    function updateAltEligibility() {
+      const val = document.getElementById('ep-alternative').value;
+      const section = document.getElementById('ep-alt-eligibility');
+      if (!val || !eligibilityData[val]) { section.style.display = 'none'; return; }
+      const data = eligibilityData[val];
+      document.getElementById('ep-alt-intake').textContent = data.intake;
+      document.getElementById('ep-alt-eligibility-body').innerHTML = data.body;
+      section.style.display = 'block';
+    }
+
+    // Track completion state
+    const tasksDone = { purpose: false, aspirations: false, education: false, personal: false, nextsteps: false };
+
+    function updateTasksDone() {
+      const taskIds = ['purpose', 'aspirations', 'education', 'personal', 'nextsteps'];
+      let count = 0;
+      taskIds.forEach(key => {
+        const el = document.getElementById('task-' + key);
+        if (el) {
+          el.classList.toggle('done', tasksDone[key]);
+          if (tasksDone[key]) count++;
+        }
+      });
+      const badge = document.getElementById('tasks-done-count');
+      if (badge) badge.textContent = count;
+    }
+
+    function savePurposeStatement() {
+      const text = document.getElementById('ps-textarea').value.trim();
+      const card = document.getElementById('syg-purpose-body');
+      if (card) {
+        if (text) {
+          card.className = 'purpose-card-body';
+          card.innerHTML = `<div class="purpose-quote"><span class="quote-mark">" </span><span id="purpose-quote-text">${text}</span><span class="quote-mark"> "</span></div>`;
+        } else {
+          card.className = 'purpose-card-body empty-card-body';
+          card.innerHTML = '<p class="empty-card-text">Click the pencil icon to add your purpose statement.</p>';
+        }
+      }
+      tasksDone.purpose = text.length > 0;
+      updateTasksDone();
+      document.getElementById('save-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('save-modal').classList.remove('open');
+    }
+    document.getElementById('save-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Purpose statement page: char counter
+    const psTextarea = document.getElementById('ps-textarea');
+    const psCharCount = document.getElementById('ps-char-count');
+    if (psTextarea) {
+      psCharCount.textContent = psTextarea.value.length;
+      psTextarea.addEventListener('input', () => {
+        psCharCount.textContent = psTextarea.value.length;
+      });
+    }
+
+    // Radio selection auto-fills textarea
+    document.querySelectorAll('input[name="purpose"]').forEach(radio => {
+      const labelMap = {
+        uplift: 'I want to uplift society and enable social mobility.',
+        food: 'I want to strengthen sustainable food production and security.',
+        healthcare: 'I want to provide quality and accessible healthcare.',
+        education: 'I want to promote lifelong learning and inclusive education.',
+        water: 'I want to ensure sustainable management of water and sanitation.',
+        energy: 'I want to ensure access to cleaner energy sources and address climate change challenges.',
+        tech: 'I want to leverage technology to foster an innovative economy.',
+        inclusivity: 'I want to promote inclusivity and support for individuals with disabilities.',
+        justice: 'I want to uphold fairness and justice for all.',
+        none: ''
+      };
+      radio.addEventListener('change', () => {
+        if (psTextarea) {
+          psTextarea.value = labelMap[radio.value] || '';
+          psCharCount.textContent = psTextarea.value.length;
+        }
+      });
+    });
+
+    // Sync counts on load and wire up name editing on default card
+    document.querySelectorAll('.asp-industry-name').forEach(el => {
+      el.addEventListener('input', updateAspCounts);
+    });
+    updateAspCounts();
+
+    // Show initial page based on hash or default
+    const hash = location.hash.replace('#', '') || 'set-your-goals';
+    navigate(hash);
+
+    // Update hash on navigate
+    const origNavigate = navigate;
+    window.navigate = function(page) {
+      origNavigate(page);
+      location.hash = page;
+    };
+  </script>
+</body>
+</html>
